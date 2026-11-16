@@ -5,7 +5,7 @@ device: cuda  # cuda or cpu (haven't tested on cuda yet)
 
 model:
   model_type: rvae  # rvae
-  n_channels: 13 # 3 or 13
+  n_channels: 62 # Lee2019_MI full montage
   latent_dim: 64
   seed: 11
   class_specific: true  # train separate models per class

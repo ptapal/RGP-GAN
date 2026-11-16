@@ -36,7 +36,7 @@ model:
   class_specific: true
   latent_dim: 64
   model_type: rvae
-  n_channels: 13
+  n_channels: 62 # Lee2019_MI full montage
   seed: 11
 name: rvae_cross_all_subject_FINAL
 
