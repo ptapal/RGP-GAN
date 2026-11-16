@@ -2,7 +2,7 @@ import numpy as np
 import torch
 from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import train_test_split
-from moabb.datasets import BNCI2014_004, BNCI2015_001
+from moabb.datasets import BNCI2014_004, BNCI2015_001, Lee2019_MI # last dataset is the one described in the readme
 from moabb.paradigms import MotorImagery
 from torch.utils.data import DataLoader, TensorDataset
 from pyriemann.estimation import Covariances
@@ -54,6 +54,8 @@ def load_mi_dataset(dataset_name, subjects=None, n_classes=2, fmin=8, fmax=30, t
         dataset = BNCI2014_004()
     elif dataset_name == "BNCI2015_001":
         dataset = BNCI2015_001()
+    elif dataset_name == "Lee2019_MI": # add our new dataset
+        dataset = Lee2019_MI()
     else:
         raise ValueError(f"Unknown dataset: {dataset_name}")
     
@@ -129,7 +131,7 @@ def preprocessing_pipeline(config, exclude_subject=None, visualize_first_trial=F
 
     # --- define label map ---
     # uses numeric mapping {0, 1} for standard VAE/classifier input
-    if config.data.dataset == "BNCI2014_004":
+    if config.data.dataset == "BNCI2014_004" or config.data.dataset == "Lee2019_MI":
         label_map = {'right_hand': 0, 'left_hand': 1}
     elif config.data.dataset == "BNCI2015_001":
         label_map = {'right_hand': 0, 'feet': 1}
