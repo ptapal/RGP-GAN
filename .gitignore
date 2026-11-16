@@ -1,3 +1,6 @@
 papers/
 lee
 .vscode/
+__pycache__/
+script.py 
+allegedly_sgan.py 
