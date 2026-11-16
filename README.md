@@ -3,13 +3,13 @@ Exploration of GAN for synthetic motor imagery data.
 
 ## Dataset description
 
-A motor imagery movement experiment was conducted for left and right hands with 52 participants (19 females, mean age = 24.8 ± 3.86 years). Participants s20 and s33 were both-handed, and the other 50 participants were right-handed. The data was collected using Biosemi ActiveTwo system (64 Ag/AgCl active electrodes), with f_s=512 Hz and 10-10 montage.
+A motor imagery movement experiment was conducted for left and right hands with 54 participants (25 females). Two participants were both-handed and two left-handed, and the other 50 participants were right-handed. The data was collected using BrainAmp system (62 Ag/AgCl active electrodes), with f_s=1000 Hz and standard_1005 montage.
 
-Before the actual MI experiment, each participant was asked to move their fingers, starting from the index finger and proceeding to the little finger and touching each to their thumb within 3 seconds after onset.
+Each trial began with a 3-second fixation cross at the center of the screen to prepare the participant for the task. Then a right or left arrow cue appeared, and the participant performed the imagery task of grasping with the corresponding hand for 4 seconds. After each trial the screen stayed blank for 6 seconds (± 1.5 seconds).
 
-Then, during the experiment, participants were asked to imagine the hand movement depending on the instruction given. 5/6 runs were performed during the experiment. After each run, the classification accuracy for this respective run was calculated and outputed to the participant to increase motivation. Between runs, a maximum 4-minute break was given depending on the participant's demands.
+The experiment had training and test phases, each with 100 trials split evenly between left- and right-hand imagery. During the test phase, the fixation cross moved right or left on screen according to the real-time classifier output. Two sessions were recorded on different days.
 
-More: https://academic.oup.com/gigascience/article/6/7/gix034/3796323
+More: https://gigadb.org/dataset/100788
 
 ## Preprocessing
 
