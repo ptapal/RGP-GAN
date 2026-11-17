@@ -352,7 +352,7 @@ class SGAN(BaseVAE):
         opt_G = torch.optim.AdamW(itertools.chain(self.encoder.parameters(), self.decoder.parameters()),
                                 lr=1e-4, weight_decay=1e-6)
         opt_D = torch.optim.AdamW(self.discriminator.parameters(), lr=1e-4, weight_decay=1e-6)
-        scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(opt_G, mode='min', factor=0.5, patience=20, verbose=True)
+        scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(opt_G, mode='min', factor=0.5, patience=20)
 
         ref_data = [data for data, _ in train_loader]
         if ref_data:

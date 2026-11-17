@@ -447,7 +447,7 @@ class RVAE(BaseVAE):
         
         # learning rate scheduler
         scheduler = torch.optim.lr_scheduler.ReduceLROnPlateau(
-            optimizer, mode='min', factor=0.5, patience=20, verbose=True
+            optimizer, mode='min', factor=0.5, patience=20
         )
         
         # compute reference point using all training data
