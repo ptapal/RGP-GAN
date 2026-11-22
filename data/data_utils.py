@@ -14,6 +14,10 @@ from utils.spd_utils import verify_spd_properties
 from utils.utils import set_seed, get_device
 from data.riemannian_parallel_transport import RiemannianParallelTransport
 from visualization.visualizer import EegVisualizer
+# new imports for batch function
+from pathlib import Path 
+import json 
+import random
 
 class MicrovoltsScaler(BaseEstimator, TransformerMixin):
     """Converts volts to microvolts (standard EEG unit)"""
@@ -47,9 +51,7 @@ class EMSTransformer(BaseEstimator, TransformerMixin):
         ])
 
 
-def load_mi_dataset(dataset_name, subjects=None, n_classes=2, fmin=8, fmax=30, tmin=3.0, tmax=5.0):
-    """Load Motor Imagery dataset"""
-
+def _get_dataset_and_subjects(dataset_name, subjects=None):
     if dataset_name == "BNCI2014_004":
         dataset = BNCI2014_004()
     elif dataset_name == "BNCI2015_001":
@@ -58,11 +60,22 @@ def load_mi_dataset(dataset_name, subjects=None, n_classes=2, fmin=8, fmax=30, t
         dataset = Lee2019_MI()
     else:
         raise ValueError(f"Unknown dataset: {dataset_name}")
-    
-    print(f"Using dataset: {dataset_name} with {len(dataset.subject_list)} subjects")
-    
+
     # use all subjects if none are specified
     selected_subjects = subjects if subjects is not None and len(subjects) > 0 else dataset.subject_list
+    return dataset, selected_subjects
+
+
+def load_mi_dataset(dataset_name, subjects=None, n_classes=2, fmin=8, fmax=30, tmin=3.0, tmax=5.0):
+    """
+    Load Motor Imagery dataset (all requested subjects' raw epochs at once).
+
+    Only safe for a small subject count (e. g. BNCI2015). 
+    For the full LOSO run (e. g. 54 Lee2019_MI subjects), use load_mi_dataset_covariances, because 
+    holding every subject's raw epoch array at once does not fit in memory on the machine.
+    """
+    dataset, selected_subjects = _get_dataset_and_subjects(dataset_name, subjects)
+    print(f"Using dataset: {dataset_name} with {len(dataset.subject_list)} subjects")
     print(f"Loading data for subjects: {selected_subjects}")
 
     paradigm = MotorImagery(
@@ -90,7 +103,60 @@ def load_mi_dataset(dataset_name, subjects=None, n_classes=2, fmin=8, fmax=30, t
         print(f"Error loading data: {e}")
         raise
 
-def preprocessing_pipeline(config, exclude_subject=None, visualize_first_trial=False):
+
+def get_subject_list(dataset_name, subjects=None):
+    """Subject IDs for a dataset, without loading any EEG data."""
+    _, selected_subjects = _get_dataset_and_subjects(dataset_name, subjects)
+    return list(selected_subjects)
+
+
+def load_mi_dataset_covariances(dataset_name, subjects=None, n_classes=2, fmin=8, fmax=30, tmin=3.0, tmax=5.0):
+    """
+    Loads MI data one subject at a time and immediately reduces each subject's raw epochs to 
+    covariance matrices, discarding the raw epochs right after.
+
+    Produces the exact same per-trial covariance values as loading all subjects at once then 
+    transforming. 
+    """
+    dataset, selected_subjects = _get_dataset_and_subjects(dataset_name, subjects)
+    print(f"Using dataset: {dataset_name} with {len(dataset.subject_list)} subjects")
+    print(f"Loading data per-subject for subjects: {selected_subjects}")
+
+    paradigm = MotorImagery(
+        n_classes=n_classes,
+        fmin=fmin,
+        fmax=fmax,
+        tmin=tmin,
+        tmax=tmax,
+        events=dataset.event_id,
+        resample=None
+    )
+    print(f"Paradigm: Freq={fmin}-{fmax}Hz, Time={tmin}-{tmax}s, Classes={n_classes}")
+    print(f"Dataset event_id: {dataset.event_id}")
+
+    scaler = MicrovoltsScaler()
+    standardizer = EMSTransformer()
+    cov_estimator = Covariances(estimator='oas')
+
+    cov_chunks, y_chunks, subject_chunks = [], [], []
+    for subject in selected_subjects:
+        X_s, y_s, meta_s = paradigm.get_data(dataset=dataset, subjects=[subject], return_epochs=False)
+        X_s_scaled = scaler.fit_transform(X_s)
+        X_s_standardized = standardizer.fit_transform(X_s_scaled)
+        cov_estimator.fit(X_s_standardized, y_s)
+        cov_chunks.append(cov_estimator.transform(X_s_standardized))
+        y_chunks.append(y_s)
+        subject_chunks.append(meta_s['subject'].values)
+        del X_s, X_s_scaled, X_s_standardized
+
+    X_cov = np.concatenate(cov_chunks, axis=0)
+    y_labels = np.concatenate(y_chunks, axis=0)
+    subjects_arr = np.concatenate(subject_chunks, axis=0)
+    print(f"Successfully loaded and reduced {len(X_cov)} trials to covariance matrices")
+    return X_cov, y_labels, subjects_arr
+
+
+def preprocessing_pipeline(config, exclude_subject=None, visualize_first_trial=False, precomputed_data=None):
     """
     Loads, splits, preprocesses, aligns (optional), and creates dataloaders.
     Handles both LOSO and train/test split!
@@ -99,6 +165,9 @@ def preprocessing_pipeline(config, exclude_subject=None, visualize_first_trial=F
         config: The main configuration object.
         exclude_subject (int, optional): Subject ID to exclude for LOSO.
         visualize_first_trial (bool): If True, generates a plot of the preprocessing steps.
+        precomputed_data (tuple, optional): (X_cov_all, y_raw_labels, subjects) already
+            loaded via load_mi_dataset_covariances. Pass this in a LOSO loop to load and
+            compute covariances once and reuse across all folds.
 
     Returns:
         dict: A dictionery containing all relevant data stages and loaders.
@@ -107,25 +176,24 @@ def preprocessing_pipeline(config, exclude_subject=None, visualize_first_trial=F
     set_seed(config.data.seed)
     device = get_device(config.device)
     print(f"Using device: {device}")
-    
 
-    # --- load raw data ---
-    print("\n--- Loading raw data via MOABB ---")
-    X_raw, y_raw_labels, meta = load_mi_dataset(
-        dataset_name=config.data.dataset,
-        subjects=config.data.subjects,
-        n_classes=config.data.n_classes,
-        fmin=config.data.fmin,
-        fmax=config.data.fmax,
-        tmin=config.data.tmin,
-        tmax=config.data.tmax
-    )
+
+    if precomputed_data is not None:
+        X_cov_all, y_raw_labels, subjects = precomputed_data
+    else:
+        # --- load data, reduced per-subject straight to covariance matrices ---
+        print("\n--- Loading data via MOABB (per-subject, reduced to covariances) ---")
+        X_cov_all, y_raw_labels, subjects = load_mi_dataset_covariances(
+            dataset_name=config.data.dataset,
+            subjects=config.data.subjects,
+            n_classes=config.data.n_classes,
+            fmin=config.data.fmin,
+            fmax=config.data.fmax,
+            tmin=config.data.tmin,
+            tmax=config.data.tmax
+        )
 
     # --- extract subject metadata ---
-    if 'subject' not in meta:
-        raise ValueError("Subject metadata key 'subject' not found in loaded metadata.")
-
-    subjects = meta['subject'].values
     unique_subject_ids = np.unique(subjects)
     print(f"Subject metadata extracted: {len(unique_subject_ids)} unique subjects found.")
 
@@ -154,31 +222,18 @@ def preprocessing_pipeline(config, exclude_subject=None, visualize_first_trial=F
         if not np.any(train_mask):
             raise ValueError(f"No training data found after excluding subject {exclude_subject}.")
 
-        X_train_raw, y_train_raw_labels, subjects_train = X_raw[train_mask], y_raw_labels[train_mask], subjects[train_mask]
-        X_test_raw, y_test_raw_labels, subjects_test = X_raw[test_mask], y_raw_labels[test_mask], subjects[test_mask]
+        X_train_cov, y_train_raw_labels, subjects_train = X_cov_all[train_mask], y_raw_labels[train_mask], subjects[train_mask]
+        X_test_cov, y_test_raw_labels, subjects_test = X_cov_all[test_mask], y_raw_labels[test_mask], subjects[test_mask]
     else:
         print("\n--- Performing Train/Test Split ---")
         # stratify ensures class proportions equal in train/test splits
-        X_train_raw, X_test_raw, y_train_raw_labels, y_test_raw_labels, subjects_train, subjects_test = train_test_split(
-            X_raw, y_raw_labels, subjects,
+        X_train_cov, X_test_cov, y_train_raw_labels, y_test_raw_labels, subjects_train, subjects_test = train_test_split(
+            X_cov_all, y_raw_labels, subjects,
             test_size=config.data.test_size,
             random_state=config.data.seed,
             stratify=y_raw_labels
         )
-    print(f"Raw data split result: Train={len(X_train_raw)}, Test={len(X_test_raw)}")
-
-    # --- define and apply preprocessing ---
-    print("\n--- Preprocessing Data (Scaling -> EMS -> Covariance Estimation) ---")
-    
-    scaler = MicrovoltsScaler()
-    standardizer = EMSTransformer()
-    cov_estimator = Covariances(estimator='oas')
-
-    X_train_scaled = scaler.fit_transform(X_train_raw)
-    X_train_standardized = standardizer.fit_transform(X_train_scaled)
-    cov_estimator.fit(X_train_standardized, y_train_raw_labels) # Fit on training data
-    X_train_cov = cov_estimator.transform(X_train_standardized)
-    X_test_cov = cov_estimator.transform(standardizer.transform(scaler.transform(X_test_raw)))
+    print(f"Data split result: Train={len(X_train_cov)}, Test={len(X_test_cov)}")
 
     ''' UNCOMMENT FOR VISUALIZATION PLOTS !!!
     if visualize_first_trial and len(X_train_raw) > 0 and (exclude_subject is None or exclude_subject == 2):
@@ -280,3 +335,35 @@ def preprocessing_pipeline(config, exclude_subject=None, visualize_first_trial=F
         "subjects_test": subjects_test,
         "aligner": transport_object
     }
+
+def select_subject_batch(progress_path, total_subjects=range(1,55), batch_size=12, seed=11):
+    """
+    Picks next unused batch of subjects for incremental LOSO runs (for Lee dataset).
+
+    Reads/updates a JSON progress file so repeated calls across separate pipeline runs
+    hand out fresh, non-overlapping batches.
+    """
+    progress_path = Path(progress_path)
+    total_subjects = list(total_subjects)
+
+    if progress_path.exists():
+        progress = json.loads(progress_path.read_text())
+    else:
+        progress = {"used": []}
+
+    used = set(progress["used"])
+    remaining = [s for s in total_subjects if s not in used]
+
+    if len(remaining) < batch_size:
+        raise RuntimeError(
+            f"Only {len(remaining)} subjects left unused ({remaining}); "
+            f"need {batch_size} for a full batch."
+        )
+
+    rng = random.Random(seed + len(used)) # seeds RNG uniquely per batch, so each call draws a different yet reproducible sample
+    batch = sorted(rng.sample(remaining, batch_size))
+
+    progress["used"] = sorted(used | set(batch))
+    progress_path.write_text(json.dumps(progress, indent=2))
+
+    return batch
