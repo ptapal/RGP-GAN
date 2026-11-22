@@ -2,18 +2,18 @@ alignment:
   enabled: true
   epsilon: 1e-6
 data:
-  dataset: Lee2019_MI
+  dataset: BNCI2015_001 # Lee2019_MI
   fmax: 30.0
   fmin: 8.0
   n_classes: 2
   n_splits: 5
   paradigm: MI
   seed: 11
-  subjects: []
+  subjects: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] # [12, 13, 29, 30, 31, 33, 36, 38, 41, 49, 50, 54]
   test_size: 0.2
-  tmax: 8
-  tmin: 4
-description: Configuration for MI-BCI data augmentation using Riemannian VAE
+  tmax: 5 # 8
+  tmin: 0 # 4
+description: Configuration for MI-BCI data augmentation using SGAN
 device: cuda
 evaluation:
   classifiers:
@@ -35,10 +35,10 @@ generator:
 model:
   class_specific: true
   latent_dim: 64
-  model_type: rvae
-  n_channels: 62 # Lee2019_MI full montage
+  model_type: sgan
+  n_channels: 13 # 62
   seed: 11
-name: rvae_cross_all_subject_FINAL
+name: sgan_faller_repro
 
 training:
   batch_size: 128
