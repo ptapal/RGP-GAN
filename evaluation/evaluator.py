@@ -13,7 +13,7 @@ from torch.utils.data import TensorDataset, DataLoader
 from pyriemann.classification import MDM, KNearestNeighbor as Riemann_KNN, SVC as Riemann_SVC
 
 from pyriemann.utils.distance import distance_riemann
-from data.data_utils import preprocessing_pipeline, load_mi_dataset
+from data.data_utils import preprocessing_pipeline, load_mi_dataset, load_mi_dataset_covariances
 from utils.spd_utils import verify_spd_properties, filter_spd_matrices
 from utils.utils import generate_with_class_specific_models, get_device
 from visualization.visualizer import EvaluationVisualizer, ModelVisualizer
@@ -460,14 +460,24 @@ class LeaveOneSubjectOutEvaluator(BaseEvaluator):
         }
         for gen in self.config.generator.generator_types: results['subject_performance'][gen] = {}
         
-        _, _, meta = load_mi_dataset(dataset_name=self.config.data.dataset, subjects=self.config.data.subjects)
-        all_subjects = np.unique(meta['subject'])
-        
+        # load once: same values either way, just skips the redundant recomputation 
+        print("\n--- Loading data via MOABB once for all LOSO folds (per-subject, reduced to covariances) ---")
+        precomputed_data = load_mi_dataset_covariances(
+            dataset_name=self.config.data.dataset,
+            subjects=self.config.data.subjects,
+            n_classes=self.config.data.n_classes,
+            fmin=self.config.data.fmin,
+            fmax=self.config.data.fmax,
+            tmin=self.config.data.tmin,
+            tmax=self.config.data.tmax
+        )
+        all_subjects = np.unique(precomputed_data[2])
+
         for i, subject_id in enumerate(all_subjects):
             fold_id = f"test_subject_{subject_id}"
             print(f"\n{'='*70}\nProcessing LOSO Fold {i+1}/{len(all_subjects)} ({fold_id})\n{'='*70}")
-            
-            data = preprocessing_pipeline(self.config, exclude_subject=subject_id, visualize_first_trial=True)
+
+            data = preprocessing_pipeline(self.config, exclude_subject=subject_id, visualize_first_trial=True, precomputed_data=precomputed_data)
             X_train, y_train, X_test, y_test = data['X_train'], data['y_train'], data['X_test'], data['y_test']
             
             # baseline evaluation for the fold
