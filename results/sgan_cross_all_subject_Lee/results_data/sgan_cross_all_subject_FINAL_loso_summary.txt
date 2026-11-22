@@ -1,0 +1,61 @@
+Evaluation Summary for sgan_cross_all_subject_FINAL_loso
+============================================================
+Experiment Type: loso
+Number of Subjects (Folds): 12
+
+--- Average Performance (Balanced Accuracy) ---
+         Generator         Classifier           Baseline          Augmented Improvement (augmented)  p-value (vs. Aug)     Synthetic-Only Improvement (synthetic)  p-value (vs. Synth)
+             prior                MDM    0.5000 ± 0.0000    0.5000 ± 0.0000                 +0.0000             1.0000             0.5004                  +0.0004              1.0000
+             prior                KNN    0.5025 ± 0.0153    0.5025 ± 0.0153                 +0.0000             1.0000             0.4988                  -0.0037              0.3232
+             prior                SVC    0.4746 ± 0.0406    0.4754 ± 0.0485                 +0.0008             0.7471             0.5000                  +0.0254              0.0894
+         posterior                MDM    0.5000 ± 0.0000    0.5000 ± 0.0000                 +0.0000             1.0000             0.5000                  +0.0000              1.0000
+         posterior                KNN    0.5025 ± 0.0153    0.5025 ± 0.0153                 +0.0000             1.0000             0.5067                  +0.0042              0.6074
+         posterior                SVC    0.4746 ± 0.0406    0.4788 ± 0.0487                 +0.0042             0.6152             0.5000                  +0.0254              0.0894
+
+--- Data Quality & Integrity Analysis ---
+
+Generator: PRIOR
+  - Fold test_subject_12: Var Ratio=37.0294, Geo. Dist (O/S)=13.7717/28.9437
+  - Fold test_subject_13: Var Ratio=62.3899, Geo. Dist (O/S)=13.7880/28.5254
+  - Fold test_subject_29: Var Ratio=38.5889, Geo. Dist (O/S)=13.9943/28.8209
+  - Fold test_subject_30: Var Ratio=36.3308, Geo. Dist (O/S)=14.1363/29.2026
+  - Fold test_subject_31: Var Ratio=37.7912, Geo. Dist (O/S)=14.0169/28.5404
+  - Fold test_subject_33: Var Ratio=33.8918, Geo. Dist (O/S)=14.0698/27.7109
+  - Fold test_subject_36: Var Ratio=32.7948, Geo. Dist (O/S)=14.2117/28.8831
+  - Fold test_subject_38: Var Ratio=30.7793, Geo. Dist (O/S)=14.2134/29.2739
+  - Fold test_subject_41: Var Ratio=39.8336, Geo. Dist (O/S)=14.0564/29.2593
+  - Fold test_subject_49: Var Ratio=28.0257, Geo. Dist (O/S)=14.1561/29.0723
+  - Fold test_subject_50: Var Ratio=37.3101, Geo. Dist (O/S)=13.8477/28.9390
+  - Fold test_subject_54: Var Ratio=33.0111, Geo. Dist (O/S)=14.2419/29.2051
+  ------------------------------
+  - AVERAGE: Var Ratio=37.3147, Geo. Dist (O/S)=14.0420/28.8647
+
+Generator: POSTERIOR
+  - Fold test_subject_12: Var Ratio=1.3149, Geo. Dist (O/S)=13.7758/17.2657
+  - Fold test_subject_13: Var Ratio=2.2446, Geo. Dist (O/S)=13.6931/17.3900
+  - Fold test_subject_29: Var Ratio=1.3927, Geo. Dist (O/S)=13.8873/17.2786
+  - Fold test_subject_30: Var Ratio=1.3243, Geo. Dist (O/S)=14.0634/17.6793
+  - Fold test_subject_31: Var Ratio=1.3230, Geo. Dist (O/S)=13.9977/17.6555
+  - Fold test_subject_33: Var Ratio=1.1915, Geo. Dist (O/S)=13.8953/17.4742
+  - Fold test_subject_36: Var Ratio=1.1752, Geo. Dist (O/S)=14.2218/17.3584
+  - Fold test_subject_38: Var Ratio=1.1167, Geo. Dist (O/S)=14.1823/17.2276
+  - Fold test_subject_41: Var Ratio=1.4352, Geo. Dist (O/S)=14.0198/17.4163
+  - Fold test_subject_49: Var Ratio=0.9968, Geo. Dist (O/S)=14.1315/17.5810
+  - Fold test_subject_50: Var Ratio=1.3507, Geo. Dist (O/S)=13.6564/17.6973
+  - Fold test_subject_54: Var Ratio=1.1604, Geo. Dist (O/S)=13.9168/17.7150
+  ------------------------------
+  - AVERAGE: Var Ratio=1.3355, Geo. Dist (O/S)=13.9534/17.4782
+
+--- Diagnostic: Scrambled Label Test ---
+
+Generator: PRIOR
+  - Average Scrambled Accuracy:
+    - MDM  (Real / Synthetic): 0.5008 / 0.5000
+    - KNN  (Real / Synthetic): 0.4867 / 0.5021
+    - SVC  (Real / Synthetic): 0.5062 / 0.5142
+
+Generator: POSTERIOR
+  - Average Scrambled Accuracy:
+    - MDM  (Real / Synthetic): 0.5008 / 0.5175
+    - KNN  (Real / Synthetic): 0.5000 / 0.4921
+    - SVC  (Real / Synthetic): 0.4867 / 0.4838

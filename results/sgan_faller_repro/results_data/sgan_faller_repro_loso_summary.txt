@@ -1,0 +1,61 @@
+Evaluation Summary for sgan_faller_repro_loso
+============================================================
+Experiment Type: loso
+Number of Subjects (Folds): 12
+
+--- Average Performance (Balanced Accuracy) ---
+         Generator         Classifier           Baseline          Augmented Improvement (augmented)  p-value (vs. Aug)     Synthetic-Only Improvement (synthetic)  p-value (vs. Synth)
+             prior                MDM    0.7160 ± 0.1524    0.7018 ± 0.1534                 -0.0142             0.1294             0.6902                  -0.0258              0.0771
+             prior                KNN    0.6681 ± 0.1383    0.6681 ± 0.1383                 +0.0000             1.0000             0.5138                  -0.1543              0.0005
+             prior                SVC    0.7251 ± 0.1492    0.6983 ± 0.1473                 -0.0268             0.0034             0.6756                  -0.0496              0.0015
+         posterior                MDM    0.7160 ± 0.1524    0.6832 ± 0.1400                 -0.0328             0.0923             0.6708                  -0.0451              0.0220
+         posterior                KNN    0.6681 ± 0.1383    0.6681 ± 0.1383                 +0.0000             1.0000             0.5123                  -0.1558              0.0020
+         posterior                SVC    0.7251 ± 0.1492    0.6908 ± 0.1467                 -0.0343             0.0015             0.6708                  -0.0543              0.0005
+
+--- Data Quality & Integrity Analysis ---
+
+Generator: PRIOR
+  - Fold test_subject_1: Var Ratio=894161.1341, Geo. Dist (O/S)=1.9107/nan
+  - Fold test_subject_2: Var Ratio=906248.9315, Geo. Dist (O/S)=1.9145/nan
+  - Fold test_subject_3: Var Ratio=913039.3819, Geo. Dist (O/S)=1.8576/nan
+  - Fold test_subject_4: Var Ratio=909139.4950, Geo. Dist (O/S)=1.8552/nan
+  - Fold test_subject_5: Var Ratio=983325.5204, Geo. Dist (O/S)=1.8723/nan
+  - Fold test_subject_6: Var Ratio=1015600.9732, Geo. Dist (O/S)=1.8619/nan
+  - Fold test_subject_7: Var Ratio=919875.7948, Geo. Dist (O/S)=1.9107/nan
+  - Fold test_subject_8: Var Ratio=868989.6648, Geo. Dist (O/S)=1.7662/nan
+  - Fold test_subject_9: Var Ratio=908659.6998, Geo. Dist (O/S)=1.7761/nan
+  - Fold test_subject_10: Var Ratio=882228.4228, Geo. Dist (O/S)=1.7963/nan
+  - Fold test_subject_11: Var Ratio=872625.8685, Geo. Dist (O/S)=1.7829/nan
+  - Fold test_subject_12: Var Ratio=896157.4832, Geo. Dist (O/S)=1.8166/nan
+  ------------------------------
+  - AVERAGE: Var Ratio=914171.0308, Geo. Dist (O/S)=1.8434/nan
+
+Generator: POSTERIOR
+  - Fold test_subject_1: Var Ratio=2421.6960, Geo. Dist (O/S)=1.9375/14.5085
+  - Fold test_subject_2: Var Ratio=3600.3235, Geo. Dist (O/S)=1.9387/14.2326
+  - Fold test_subject_3: Var Ratio=4028.1602, Geo. Dist (O/S)=1.9387/13.5506
+  - Fold test_subject_4: Var Ratio=4011.1608, Geo. Dist (O/S)=1.9583/14.7113
+  - Fold test_subject_5: Var Ratio=4007.2800, Geo. Dist (O/S)=1.9561/14.3544
+  - Fold test_subject_6: Var Ratio=3045.8111, Geo. Dist (O/S)=1.7718/14.2537
+  - Fold test_subject_7: Var Ratio=3952.2513, Geo. Dist (O/S)=1.8439/14.2262
+  - Fold test_subject_8: Var Ratio=4003.8640, Geo. Dist (O/S)=1.9031/14.2441
+  - Fold test_subject_9: Var Ratio=3698.5428, Geo. Dist (O/S)=1.8984/14.1735
+  - Fold test_subject_10: Var Ratio=4191.8835, Geo. Dist (O/S)=1.8929/13.6072
+  - Fold test_subject_11: Var Ratio=3665.4572, Geo. Dist (O/S)=1.8630/14.0004
+  - Fold test_subject_12: Var Ratio=4200.0618, Geo. Dist (O/S)=1.8195/13.8250
+  ------------------------------
+  - AVERAGE: Var Ratio=3735.5410, Geo. Dist (O/S)=1.8935/14.1406
+
+--- Diagnostic: Scrambled Label Test ---
+
+Generator: PRIOR
+  - Average Scrambled Accuracy:
+    - MDM  (Real / Synthetic): 0.5108 / 0.5312
+    - KNN  (Real / Synthetic): 0.5022 / 0.4833
+    - SVC  (Real / Synthetic): 0.5142 / 0.4717
+
+Generator: POSTERIOR
+  - Average Scrambled Accuracy:
+    - MDM  (Real / Synthetic): 0.5106 / 0.4945
+    - KNN  (Real / Synthetic): 0.5212 / 0.5042
+    - SVC  (Real / Synthetic): 0.4978 / 0.5260

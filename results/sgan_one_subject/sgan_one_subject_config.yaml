@@ -1,0 +1,56 @@
+alignment:
+  enabled: false
+  epsilon: 1e-6
+data:
+  dataset: Lee2019_MI
+  fmax: 30.0
+  fmin: 8.0
+  n_classes: 2
+  n_splits: 5
+  paradigm: MI
+  seed: 11
+  subjects:
+  - 2
+  test_size: 0.2
+  tmax: 8
+  tmin: 4
+description: Configuration for MI-BCI data augmentation using SGAN
+device: cuda
+evaluation:
+  classifiers:
+  - mdm
+  - knn
+  - svc
+  eval_type: within_subject
+  n_splits: 5
+  save_results: true
+  test_size: 0.2
+  visualize_fold: 1
+generator:
+  diversity_scale: 1
+  generator_types:
+  - prior
+  - posterior
+  n_samples_per_class: 3000
+  n_synthetic_per_real: 5
+model:
+  class_specific: true
+  latent_dim: 64
+  model_type: sgan
+  n_channels: 62
+  seed: 11
+name: sgan_one_subject
+paths:
+  _experiment_dir: ./results/sgan_one_subject
+  _models_dir: ./results/sgan_one_subject/models
+  _results_dir: ./results/sgan_one_subject/results_data
+  _visualizations_dir: ./results/sgan_one_subject/visualizations
+  data_dir: ./data
+  results_base_dir: ./results
+training:
+  batch_size: 128
+  beta_end: 0.5
+  beta_start: 0.01
+  early_stopping_patience: 20
+  epochs: 300
+  gamma: 0.035

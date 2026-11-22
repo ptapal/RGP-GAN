@@ -1,0 +1,2332 @@
+Experiment: rvae_cross_all_subject_FINAL
+Evaluation type: loso
+Configuration for this run saved to: ./results/rvae_cross_all_subject_FINAL/rvae_cross_all_subject_FINAL_config.yaml
+
+--- Starting Evaluation: loso for Experiment: rvae_cross_all_subject_FINAL ---
+Generator types to be evaluated: ['prior', 'posterior']
+
+--- Loading data via MOABB once for all LOSO folds (per-subject, reduced to covariances) ---
+Using dataset: Lee2019_MI with 54 subjects
+Loading data per-subject for subjects: [12, 13, 29, 30, 31, 33, 36, 38, 41, 49, 50, 54]
+Paradigm: Freq=8.0-30.0Hz, Time=4-8s, Classes=2
+Dataset event_id: {'left_hand': 2, 'right_hand': 1}
+Successfully loaded and reduced 2400 trials to covariance matrices
+
+======================================================================
+Processing LOSO Fold 1/12 (test_subject_12)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 12 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5100
+
+  Training class-specific models for test_subject_12...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.0222, Recon = 14.0195, Beta = 0.0001,KL = 26.8172, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.4144, Recon = 12.1116, Beta = 0.0068,KL = 44.7775, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.6195, Recon = 11.2762, Beta = 0.0134,KL = 25.5740, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 10.9825, Recon = 10.6242, Beta = 0.0201,KL = 17.8318, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.5484, Recon = 10.2460, Beta = 0.0268,KL = 11.3029, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.3590, Recon = 10.1108, Beta = 0.0334,KL = 7.4284, LR = 0.000100, Patience = 2, DL = 0.000000000
+Epoch 60: Loss = 10.2521, Recon = 10.0110, Beta = 0.0401,KL = 6.0158, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 70: Loss = 10.2462, Recon = 10.0108, Beta = 0.0467,KL = 5.0372, LR = 0.000100, Patience = 7, DL = 0.000000000
+Epoch 80: Loss = 10.2580, Recon = 10.0136, Beta = 0.0534,KL = 4.5774, LR = 0.000100, Patience = 6, DL = 0.000000000
+Epoch 90: Loss = 10.2400, Recon = 9.9918, Beta = 0.0601,KL = 4.1326, LR = 0.000100, Patience = 16, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.0999, Recon = 14.0972, Beta = 0.0001,KL = 26.6058, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.3805, Recon = 12.1372, Beta = 0.0068,KL = 35.9809, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.7349, Recon = 11.3933, Beta = 0.0134,KL = 25.4464, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.0888, Recon = 10.7500, Beta = 0.0201,KL = 16.8609, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.6779, Recon = 10.3615, Beta = 0.0268,KL = 11.8286, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.4291, Recon = 10.1399, Beta = 0.0334,KL = 8.6533, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.3229, Recon = 10.0730, Beta = 0.0401,KL = 6.2364, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 70: Loss = 10.2819, Recon = 10.0403, Beta = 0.0467,KL = 5.1693, LR = 0.000100, Patience = 4, DL = 0.000000000
+Epoch 80: Loss = 10.3009, Recon = 10.0627, Beta = 0.0534,KL = 4.4604, LR = 0.000100, Patience = 9, DL = 0.000000000
+Epoch 90: Loss = 10.2794, Recon = 10.0388, Beta = 0.0601,KL = 4.0052, LR = 0.000100, Patience = 7, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5100
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4800
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 61.5417 / 5.6133 (Ratio: 0.0912)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0984
+    - Class 1: 0.0838
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.7717
+    - Synthetic: 1.8788
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5400
+    - SVC : 0.4800
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5250
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5400
+    - SVC : 0.4800
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5250
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.4950
+    - KNN : 0.5000
+    - SVC : 0.5150
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4850
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 61.5417 / 9.7846 (Ratio: 0.1590)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.2324
+    - Class 1: 0.0840
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.7758
+    - Synthetic: 2.6706
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4900
+    - SVC : 0.5050
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5100
+    - SVC : 0.4700
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4900
+    - SVC : 0.5050
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5100
+    - SVC : 0.4700
+
+======================================================================
+Processing LOSO Fold 2/12 (test_subject_13)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 13 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.4600
+
+  Training class-specific models for test_subject_13...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.0512, Recon = 14.0485, Beta = 0.0001,KL = 26.8082, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.3578, Recon = 12.1000, Beta = 0.0068,KL = 38.1174, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.5368, Recon = 11.1845, Beta = 0.0134,KL = 26.2345, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 10.9168, Recon = 10.5727, Beta = 0.0201,KL = 17.1272, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.4915, Recon = 10.1894, Beta = 0.0268,KL = 11.2891, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.2440, Recon = 9.9881, Beta = 0.0334,KL = 7.6566, LR = 0.000100, Patience = 2, DL = 0.000000000
+Epoch 60: Loss = 10.1373, Recon = 9.8926, Beta = 0.0401,KL = 6.1049, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 70: Loss = 10.1073, Recon = 9.8733, Beta = 0.0467,KL = 5.0056, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 80: Loss = 10.1101, Recon = 9.8742, Beta = 0.0534,KL = 4.4181, LR = 0.000100, Patience = 6, DL = 0.000000000
+Epoch 90: Loss = 10.0859, Recon = 9.8457, Beta = 0.0601,KL = 3.9986, LR = 0.000100, Patience = 0, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.0839, Recon = 14.0813, Beta = 0.0001,KL = 26.5584, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.3334, Recon = 12.0814, Beta = 0.0068,KL = 37.2573, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.6007, Recon = 11.2482, Beta = 0.0134,KL = 26.2542, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 10.9609, Recon = 10.6333, Beta = 0.0201,KL = 16.3070, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.5540, Recon = 10.2875, Beta = 0.0268,KL = 9.9637, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.3629, Recon = 10.1488, Beta = 0.0334,KL = 6.4083, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.2876, Recon = 10.0769, Beta = 0.0401,KL = 5.2579, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 70: Loss = 10.2520, Recon = 10.0403, Beta = 0.0467,KL = 4.5299, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 80: Loss = 10.2070, Recon = 9.9863, Beta = 0.0534,KL = 4.1323, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.1455, Recon = 9.9078, Beta = 0.0601,KL = 3.9577, LR = 0.000100, Patience = 0, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.4600
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5250
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 28.7053 / 4.3949 (Ratio: 0.1531)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.1517
+    - Class 1: 0.1545
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.7880
+    - Synthetic: 1.7746
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4600
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4600
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.4600
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5350
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 28.7053 / 12.2477 (Ratio: 0.4267)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.4562
+    - Class 1: 0.3964
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.6931
+    - Synthetic: 2.1614
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5150
+    - KNN : 0.4850
+    - SVC : 0.5150
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4850
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5150
+    - KNN : 0.4850
+    - SVC : 0.5150
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4850
+    - SVC : 0.5000
+
+======================================================================
+Processing LOSO Fold 3/12 (test_subject_29)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 29 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.5100
+    - SVC : 0.3750
+
+  Training class-specific models for test_subject_29...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.1212, Recon = 14.1186, Beta = 0.0001,KL = 26.6690, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.4170, Recon = 12.1385, Beta = 0.0068,KL = 41.1798, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.6426, Recon = 11.2844, Beta = 0.0134,KL = 26.6802, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 10.9768, Recon = 10.6326, Beta = 0.0201,KL = 17.1374, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.5584, Recon = 10.2607, Beta = 0.0268,KL = 11.1246, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.3425, Recon = 10.0782, Beta = 0.0334,KL = 7.9085, LR = 0.000100, Patience = 2, DL = 0.000000000
+Epoch 60: Loss = 10.2522, Recon = 9.9918, Beta = 0.0401,KL = 6.4971, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 70: Loss = 10.2023, Recon = 9.9407, Beta = 0.0467,KL = 5.5945, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 80: Loss = 10.1989, Recon = 9.9341, Beta = 0.0534,KL = 4.9583, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.1715, Recon = 9.8933, Beta = 0.0601,KL = 4.6315, LR = 0.000100, Patience = 0, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.1545, Recon = 14.1518, Beta = 0.0001,KL = 26.5821, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.3974, Recon = 12.1197, Beta = 0.0068,KL = 41.0620, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.6253, Recon = 11.2676, Beta = 0.0134,KL = 26.6451, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 10.9623, Recon = 10.6364, Beta = 0.0201,KL = 16.2215, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.5929, Recon = 10.3306, Beta = 0.0268,KL = 9.8047, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.3864, Recon = 10.1721, Beta = 0.0334,KL = 6.4149, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.3050, Recon = 10.0760, Beta = 0.0401,KL = 5.7129, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 70: Loss = 10.2415, Recon = 10.0004, Beta = 0.0467,KL = 5.1587, LR = 0.000100, Patience = 2, DL = 0.000000000
+Epoch 80: Loss = 10.2299, Recon = 9.9759, Beta = 0.0534,KL = 4.7571, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.2105, Recon = 9.9374, Beta = 0.0601,KL = 4.5469, LR = 0.000100, Patience = 15, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.5100
+    - SVC : 0.4000
+
+  - classifier performance on synthetic data 
+    - MDM : 0.4000
+    - KNN : 0.5000
+    - SVC : 0.4850
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 55.7873 / 5.4888 (Ratio: 0.0984)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0989
+    - Class 1: 0.0979
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.9943
+    - Synthetic: 2.0561
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4850
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4850
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.4600
+    - KNN : 0.5100
+    - SVC : 0.4000
+
+  - classifier performance on synthetic data 
+    - MDM : 0.3750
+    - KNN : 0.5000
+    - SVC : 0.4850
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 55.7873 / 14.1414 (Ratio: 0.2535)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.2715
+    - Class 1: 0.2352
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.8873
+    - Synthetic: 2.3918
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.4500
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.4500
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+
+======================================================================
+Processing LOSO Fold 4/12 (test_subject_30)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 30 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.5050
+    - SVC : 0.5100
+
+  Training class-specific models for test_subject_30...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.2478, Recon = 14.2451, Beta = 0.0001,KL = 26.8212, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.5258, Recon = 12.2594, Beta = 0.0068,KL = 39.3831, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.7970, Recon = 11.4357, Beta = 0.0134,KL = 26.9114, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.1146, Recon = 10.7743, Beta = 0.0201,KL = 16.9385, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.7129, Recon = 10.4156, Beta = 0.0268,KL = 11.1099, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.4764, Recon = 10.2129, Beta = 0.0334,KL = 7.8827, LR = 0.000100, Patience = 2, DL = 0.000000000
+Epoch 60: Loss = 10.4057, Recon = 10.1436, Beta = 0.0401,KL = 6.5384, LR = 0.000100, Patience = 4, DL = 0.000000000
+Epoch 70: Loss = 10.3447, Recon = 10.0784, Beta = 0.0467,KL = 5.6974, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 80: Loss = 10.3693, Recon = 10.1028, Beta = 0.0534,KL = 4.9895, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.3339, Recon = 10.0553, Beta = 0.0601,KL = 4.6372, LR = 0.000100, Patience = 0, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.2879, Recon = 14.2852, Beta = 0.0001,KL = 26.5494, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.5500, Recon = 12.3194, Beta = 0.0068,KL = 34.0953, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.8384, Recon = 11.5123, Beta = 0.0134,KL = 24.2889, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.2079, Recon = 10.8870, Beta = 0.0201,KL = 15.9769, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.8402, Recon = 10.5527, Beta = 0.0268,KL = 10.7464, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.6549, Recon = 10.3896, Beta = 0.0334,KL = 7.9371, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.5197, Recon = 10.2614, Beta = 0.0401,KL = 6.4448, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 70: Loss = 10.4150, Recon = 10.1541, Beta = 0.0467,KL = 5.5821, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 80: Loss = 10.4237, Recon = 10.1620, Beta = 0.0534,KL = 4.8997, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.3796, Recon = 10.0986, Beta = 0.0601,KL = 4.6780, LR = 0.000100, Patience = 15, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.4900
+    - SVC : 0.5150
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 80.5628 / 7.1844 (Ratio: 0.0892)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0926
+    - Class 1: 0.0857
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.1363
+    - Synthetic: 1.9860
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4900
+    - SVC : 0.5100
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4650
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4900
+    - SVC : 0.5100
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4650
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5150
+    - KNN : 0.5000
+    - SVC : 0.5150
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4950
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 80.5628 / 15.4226 (Ratio: 0.1914)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.2373
+    - Class 1: 0.1446
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.0634
+    - Synthetic: 2.6421
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.5200
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5050
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.5200
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5050
+    - SVC : 0.5000
+
+======================================================================
+Processing LOSO Fold 5/12 (test_subject_31)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 31 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.5250
+    - SVC : 0.4800
+
+  Training class-specific models for test_subject_31...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.1667, Recon = 14.1640, Beta = 0.0001,KL = 26.9112, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.4193, Recon = 12.1691, Beta = 0.0068,KL = 36.9978, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.6697, Recon = 11.3103, Beta = 0.0134,KL = 26.7722, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 10.9724, Recon = 10.6405, Beta = 0.0201,KL = 16.5194, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.6091, Recon = 10.3246, Beta = 0.0268,KL = 10.6338, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.3941, Recon = 10.1448, Beta = 0.0334,KL = 7.4596, LR = 0.000100, Patience = 2, DL = 0.000000000
+Epoch 60: Loss = 10.3270, Recon = 10.0765, Beta = 0.0401,KL = 6.2508, LR = 0.000100, Patience = 3, DL = 0.000000000
+Epoch 70: Loss = 10.2752, Recon = 10.0235, Beta = 0.0467,KL = 5.3844, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 80: Loss = 10.3010, Recon = 10.0492, Beta = 0.0534,KL = 4.7151, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.2666, Recon = 10.0059, Beta = 0.0601,KL = 4.3387, LR = 0.000100, Patience = 0, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.2306, Recon = 14.2279, Beta = 0.0001,KL = 26.5833, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.4842, Recon = 12.2646, Beta = 0.0068,KL = 32.4627, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.7531, Recon = 11.4166, Beta = 0.0134,KL = 25.0598, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.1387, Recon = 10.8163, Beta = 0.0201,KL = 16.0489, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.7322, Recon = 10.4676, Beta = 0.0268,KL = 9.8899, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.4800, Recon = 10.2618, Beta = 0.0334,KL = 6.5306, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 60: Loss = 10.4053, Recon = 10.1850, Beta = 0.0401,KL = 5.4974, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 70: Loss = 10.3704, Recon = 10.1482, Beta = 0.0467,KL = 4.7542, LR = 0.000100, Patience = 2, DL = 0.000000000
+Epoch 80: Loss = 10.3903, Recon = 10.1607, Beta = 0.0534,KL = 4.2998, LR = 0.000100, Patience = 4, DL = 0.000000000
+Epoch 90: Loss = 10.3557, Recon = 10.1178, Beta = 0.0601,KL = 3.9597, LR = 0.000100, Patience = 7, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5250
+    - KNN : 0.5250
+    - SVC : 0.4950
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5150
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 61.8032 / 5.4701 (Ratio: 0.0885)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0952
+    - Class 1: 0.0817
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.0169
+    - Synthetic: 1.7933
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5050
+    - SVC : 0.4800
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.4800
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5050
+    - SVC : 0.4800
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.4800
+    - KNN : 0.5000
+    - SVC : 0.5000
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5100
+    - KNN : 0.5250
+    - SVC : 0.5000
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5100
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 61.8032 / 11.2708 (Ratio: 0.1824)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.2283
+    - Class 1: 0.1354
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.9977
+    - Synthetic: 2.2660
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5150
+    - SVC : 0.4800
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5150
+    - SVC : 0.4800
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+
+======================================================================
+Processing LOSO Fold 6/12 (test_subject_33)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 33 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.5050
+    - SVC : 0.4400
+
+  Training class-specific models for test_subject_33...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.1589, Recon = 14.1562, Beta = 0.0001,KL = 26.7988, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.4206, Recon = 12.1883, Beta = 0.0068,KL = 34.3365, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.6159, Recon = 11.2699, Beta = 0.0134,KL = 25.7708, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 10.9743, Recon = 10.6355, Beta = 0.0201,KL = 16.8654, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.6179, Recon = 10.3092, Beta = 0.0268,KL = 11.5396, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.3777, Recon = 10.0871, Beta = 0.0334,KL = 8.6964, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.2914, Recon = 10.0023, Beta = 0.0401,KL = 7.2135, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 70: Loss = 10.2249, Recon = 9.9324, Beta = 0.0467,KL = 6.2581, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 80: Loss = 10.2342, Recon = 9.9460, Beta = 0.0534,KL = 5.3958, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 90: Loss = 10.1739, Recon = 9.8679, Beta = 0.0601,KL = 5.0952, LR = 0.000100, Patience = 0, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.2203, Recon = 14.2177, Beta = 0.0001,KL = 26.3616, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.4823, Recon = 12.2480, Beta = 0.0068,KL = 34.6475, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.7671, Recon = 11.4357, Beta = 0.0134,KL = 24.6846, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.0987, Recon = 10.7613, Beta = 0.0201,KL = 16.7907, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.7206, Recon = 10.3986, Beta = 0.0268,KL = 12.0363, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.5161, Recon = 10.2038, Beta = 0.0334,KL = 9.3476, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.4086, Recon = 10.0958, Beta = 0.0401,KL = 7.8055, LR = 0.000100, Patience = 3, DL = 0.000000000
+Epoch 70: Loss = 10.3168, Recon = 10.0029, Beta = 0.0467,KL = 6.7154, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 80: Loss = 10.3079, Recon = 9.9858, Beta = 0.0534,KL = 6.0309, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.2501, Recon = 9.8939, Beta = 0.0601,KL = 5.9306, LR = 0.000100, Patience = 2, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.5250
+    - SVC : 0.4600
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4600
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 64.2673 / 5.4288 (Ratio: 0.0845)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0894
+    - Class 1: 0.0794
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.0698
+    - Synthetic: 2.3484
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4950
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.5150
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4950
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.5150
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4600
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4600
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 64.2673 / 10.5462 (Ratio: 0.1641)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.2085
+    - Class 1: 0.1187
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.8953
+    - Synthetic: 3.0677
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.4950
+    - KNN : 0.5100
+    - SVC : 0.4850
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5350
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.4950
+    - KNN : 0.5100
+    - SVC : 0.4850
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5350
+
+======================================================================
+Processing LOSO Fold 7/12 (test_subject_36)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 36 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4300
+
+  Training class-specific models for test_subject_36...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.3124, Recon = 14.3097, Beta = 0.0001,KL = 26.8235, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.5998, Recon = 12.3376, Beta = 0.0068,KL = 38.7696, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.8288, Recon = 11.4673, Beta = 0.0134,KL = 26.9181, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.1264, Recon = 10.7813, Beta = 0.0201,KL = 17.1798, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.7440, Recon = 10.4377, Beta = 0.0268,KL = 11.4498, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.5241, Recon = 10.2359, Beta = 0.0334,KL = 8.6247, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.4510, Recon = 10.1574, Beta = 0.0401,KL = 7.3247, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 70: Loss = 10.3831, Recon = 10.0777, Beta = 0.0467,KL = 6.5349, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 80: Loss = 10.3793, Recon = 10.0607, Beta = 0.0534,KL = 5.9639, LR = 0.000100, Patience = 6, DL = 0.000000000
+Epoch 90: Loss = 10.3058, Recon = 9.9589, Beta = 0.0601,KL = 5.7745, LR = 0.000100, Patience = 0, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.3642, Recon = 14.3616, Beta = 0.0001,KL = 26.2813, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.6181, Recon = 12.4051, Beta = 0.0068,KL = 31.4873, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.9195, Recon = 11.5888, Beta = 0.0134,KL = 24.6297, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.3211, Recon = 10.9940, Beta = 0.0201,KL = 16.2830, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.8798, Recon = 10.5701, Beta = 0.0268,KL = 11.5746, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.6155, Recon = 10.3314, Beta = 0.0334,KL = 8.5024, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.5267, Recon = 10.2440, Beta = 0.0401,KL = 7.0538, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 70: Loss = 10.4670, Recon = 10.1785, Beta = 0.0467,KL = 6.1713, LR = 0.000100, Patience = 2, DL = 0.000000000
+Epoch 80: Loss = 10.4597, Recon = 10.1640, Beta = 0.0534,KL = 5.5374, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.4042, Recon = 10.0920, Beta = 0.0601,KL = 5.1982, LR = 0.000100, Patience = 0, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4200
+
+  - classifier performance on synthetic data 
+    - MDM : 0.4850
+    - KNN : 0.5000
+    - SVC : 0.4400
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 72.0994 / 6.4459 (Ratio: 0.0894)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0935
+    - Class 1: 0.0853
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.2117
+    - Synthetic: 2.3599
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4900
+    - SVC : 0.5800
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4900
+    - SVC : 0.5800
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4150
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4400
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 72.0994 / 18.6897 (Ratio: 0.2592)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.2681
+    - Class 1: 0.2501
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.2218
+    - Synthetic: 2.9404
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4850
+    - SVC : 0.5000
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4850
+    - SVC : 0.5000
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+
+======================================================================
+Processing LOSO Fold 8/12 (test_subject_38)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 38 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.5050
+    - SVC : 0.4800
+
+  Training class-specific models for test_subject_38...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.2951, Recon = 14.2924, Beta = 0.0001,KL = 27.0947, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.5832, Recon = 12.3343, Beta = 0.0068,KL = 36.7942, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.8123, Recon = 11.4603, Beta = 0.0134,KL = 26.2127, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.1032, Recon = 10.7607, Beta = 0.0201,KL = 17.0447, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.7177, Recon = 10.3938, Beta = 0.0268,KL = 12.1067, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.5136, Recon = 10.2089, Beta = 0.0334,KL = 9.1179, LR = 0.000100, Patience = 2, DL = 0.000000000
+Epoch 60: Loss = 10.4324, Recon = 10.1292, Beta = 0.0401,KL = 7.5653, LR = 0.000100, Patience = 3, DL = 0.000000000
+Epoch 70: Loss = 10.3793, Recon = 10.0736, Beta = 0.0467,KL = 6.5406, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 80: Loss = 10.3963, Recon = 10.0918, Beta = 0.0534,KL = 5.7023, LR = 0.000100, Patience = 6, DL = 0.000000000
+Epoch 90: Loss = 10.3456, Recon = 10.0214, Beta = 0.0601,KL = 5.3963, LR = 0.000100, Patience = 0, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.3412, Recon = 14.3386, Beta = 0.0001,KL = 26.3577, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.6057, Recon = 12.3929, Beta = 0.0068,KL = 31.4601, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.9065, Recon = 11.5716, Beta = 0.0134,KL = 24.9374, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.2804, Recon = 10.9654, Beta = 0.0201,KL = 15.6817, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.8811, Recon = 10.5874, Beta = 0.0268,KL = 10.9773, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.6919, Recon = 10.4049, Beta = 0.0334,KL = 8.5895, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.6043, Recon = 10.3313, Beta = 0.0401,KL = 6.8130, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 70: Loss = 10.5212, Recon = 10.2359, Beta = 0.0467,KL = 6.1045, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 80: Loss = 10.5182, Recon = 10.2274, Beta = 0.0534,KL = 5.4436, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.4230, Recon = 10.0997, Beta = 0.0601,KL = 5.3821, LR = 0.000100, Patience = 0, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.4800
+    - SVC : 0.4800
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4950
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 75.0089 / 6.0263 (Ratio: 0.0803)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0861
+    - Class 1: 0.0745
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.2134
+    - Synthetic: 2.3167
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5800
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5800
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4800
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4950
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 75.0089 / 12.6433 (Ratio: 0.1686)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.2272
+    - Class 1: 0.1086
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.1823
+    - Synthetic: 2.8683
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5100
+    - SVC : 0.4550
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4800
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5100
+    - SVC : 0.4550
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4800
+
+======================================================================
+Processing LOSO Fold 9/12 (test_subject_41)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 41 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.4650
+    - SVC : 0.5050
+
+  Training class-specific models for test_subject_41...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.2062, Recon = 14.2035, Beta = 0.0001,KL = 26.9516, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.4447, Recon = 12.1983, Beta = 0.0068,KL = 36.4339, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.5990, Recon = 11.2475, Beta = 0.0134,KL = 26.1768, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 10.9222, Recon = 10.5857, Beta = 0.0201,KL = 16.7526, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.6378, Recon = 10.3389, Beta = 0.0268,KL = 11.1715, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.4930, Recon = 10.2442, Beta = 0.0334,KL = 7.4445, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.4217, Recon = 10.1966, Beta = 0.0401,KL = 5.6163, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 70: Loss = 10.3860, Recon = 10.1708, Beta = 0.0467,KL = 4.6040, LR = 0.000100, Patience = 4, DL = 0.000000000
+Epoch 80: Loss = 10.3697, Recon = 10.1540, Beta = 0.0534,KL = 4.0405, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.2922, Recon = 10.0504, Beta = 0.0601,KL = 4.0259, LR = 0.000100, Patience = 0, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.2252, Recon = 14.2226, Beta = 0.0001,KL = 26.2426, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.4758, Recon = 12.2742, Beta = 0.0068,KL = 29.8153, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.6362, Recon = 11.3074, Beta = 0.0134,KL = 24.4838, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.0652, Recon = 10.7516, Beta = 0.0201,KL = 15.6095, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.7526, Recon = 10.5060, Beta = 0.0268,KL = 9.2190, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.5548, Recon = 10.3481, Beta = 0.0334,KL = 6.1874, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.4329, Recon = 10.2220, Beta = 0.0401,KL = 5.2611, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 70: Loss = 10.3854, Recon = 10.1713, Beta = 0.0467,KL = 4.5804, LR = 0.000100, Patience = 4, DL = 0.000000000
+Epoch 80: Loss = 10.3789, Recon = 10.1530, Beta = 0.0534,KL = 4.2300, LR = 0.000100, Patience = 4, DL = 0.000000000
+Epoch 90: Loss = 10.3402, Recon = 10.1080, Beta = 0.0601,KL = 3.8666, LR = 0.000100, Patience = 7, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.4650
+    - SVC : 0.5050
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4850
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 71.3262 / 6.7705 (Ratio: 0.0949)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0995
+    - Class 1: 0.0902
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.0564
+    - Synthetic: 1.7305
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4900
+    - SVC : 0.5150
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4900
+    - SVC : 0.5150
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.4650
+    - SVC : 0.5050
+
+  - classifier performance on synthetic data 
+    - MDM : 0.4950
+    - KNN : 0.5000
+    - SVC : 0.4900
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 71.3262 / 12.1848 (Ratio: 0.1708)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.1733
+    - Class 1: 0.1683
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.0198
+    - Synthetic: 2.2688
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4750
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5050
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4750
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5050
+
+======================================================================
+Processing LOSO Fold 10/12 (test_subject_49)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 49 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.5200
+    - SVC : 0.4800
+
+  Training class-specific models for test_subject_49...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.2857, Recon = 14.2830, Beta = 0.0001,KL = 27.0749, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.5697, Recon = 12.3185, Beta = 0.0068,KL = 37.1427, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.7102, Recon = 11.3551, Beta = 0.0134,KL = 26.4522, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.0222, Recon = 10.6642, Beta = 0.0201,KL = 17.8188, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.7103, Recon = 10.3725, Beta = 0.0268,KL = 12.6277, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.5042, Recon = 10.1975, Beta = 0.0334,KL = 9.1773, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.4456, Recon = 10.1443, Beta = 0.0401,KL = 7.5179, LR = 0.000100, Patience = 2, DL = 0.000000000
+Epoch 70: Loss = 10.3665, Recon = 10.0578, Beta = 0.0467,KL = 6.6052, LR = 0.000100, Patience = 4, DL = 0.000000000
+Epoch 80: Loss = 10.3502, Recon = 10.0460, Beta = 0.0534,KL = 5.6970, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.3087, Recon = 9.9836, Beta = 0.0601,KL = 5.4111, LR = 0.000100, Patience = 15, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.3029, Recon = 14.3003, Beta = 0.0001,KL = 26.5155, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.6211, Recon = 12.3751, Beta = 0.0068,KL = 36.3692, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.8528, Recon = 11.5222, Beta = 0.0134,KL = 24.6249, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.2768, Recon = 10.9517, Beta = 0.0201,KL = 16.1807, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.7839, Recon = 10.4579, Beta = 0.0268,KL = 12.1853, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.4984, Recon = 10.1877, Beta = 0.0334,KL = 9.2967, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.4211, Recon = 10.1092, Beta = 0.0401,KL = 7.7813, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 70: Loss = 10.3537, Recon = 10.0374, Beta = 0.0467,KL = 6.7664, LR = 0.000100, Patience = 4, DL = 0.000000000
+Epoch 80: Loss = 10.3506, Recon = 10.0276, Beta = 0.0534,KL = 6.0489, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.2913, Recon = 9.9516, Beta = 0.0601,KL = 5.6556, LR = 0.000100, Patience = 0, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.4800
+    - KNN : 0.5200
+    - SVC : 0.4750
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5150
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 78.5052 / 5.7865 (Ratio: 0.0737)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0771
+    - Class 1: 0.0702
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.1561
+    - Synthetic: 2.1989
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5100
+    - SVC : 0.5300
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5250
+    - SVC : 0.5150
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5100
+    - SVC : 0.5300
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5250
+    - SVC : 0.5150
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5050
+    - KNN : 0.5200
+    - SVC : 0.4750
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5150
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 78.5052 / 18.1139 (Ratio: 0.2307)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.2563
+    - Class 1: 0.2046
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.1315
+    - Synthetic: 2.7517
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5150
+    - SVC : 0.5000
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4700
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5150
+    - SVC : 0.5000
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4700
+
+======================================================================
+Processing LOSO Fold 11/12 (test_subject_50)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 50 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.4850
+    - SVC : 0.5200
+
+  Training class-specific models for test_subject_50...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.1300, Recon = 14.1273, Beta = 0.0001,KL = 26.9398, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.3842, Recon = 12.1504, Beta = 0.0068,KL = 34.5617, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.5568, Recon = 11.1978, Beta = 0.0134,KL = 26.7411, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 10.8963, Recon = 10.5617, Beta = 0.0201,KL = 16.6574, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.5333, Recon = 10.2287, Beta = 0.0268,KL = 11.3850, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.2886, Recon = 10.0163, Beta = 0.0334,KL = 8.1509, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.2362, Recon = 9.9650, Beta = 0.0401,KL = 6.7680, LR = 0.000100, Patience = 3, DL = 0.000000000
+Epoch 70: Loss = 10.1788, Recon = 9.9087, Beta = 0.0467,KL = 5.7796, LR = 0.000100, Patience = 4, DL = 0.000000000
+Epoch 80: Loss = 10.1969, Recon = 9.9217, Beta = 0.0534,KL = 5.1519, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.1465, Recon = 9.8553, Beta = 0.0601,KL = 4.8479, LR = 0.000100, Patience = 15, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.1594, Recon = 14.1568, Beta = 0.0001,KL = 26.4240, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.4438, Recon = 12.2238, Beta = 0.0068,KL = 32.5312, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.6780, Recon = 11.3455, Beta = 0.0134,KL = 24.7609, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.1096, Recon = 10.7848, Beta = 0.0201,KL = 16.1667, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.6525, Recon = 10.3629, Beta = 0.0268,KL = 10.8212, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.3872, Recon = 10.1332, Beta = 0.0334,KL = 7.6028, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.3074, Recon = 10.0537, Beta = 0.0401,KL = 6.3292, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 70: Loss = 10.2700, Recon = 10.0065, Beta = 0.0467,KL = 5.6371, LR = 0.000100, Patience = 8, DL = 0.000000000
+Epoch 80: Loss = 10.2784, Recon = 10.0062, Beta = 0.0534,KL = 5.0963, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.2081, Recon = 9.9201, Beta = 0.0601,KL = 4.7941, LR = 0.000100, Patience = 0, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.4850
+    - SVC : 0.5250
+
+  - classifier performance on synthetic data 
+    - MDM : 0.4700
+    - KNN : 0.5000
+    - SVC : 0.5000
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 74.9117 / 7.2649 (Ratio: 0.0970)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0987
+    - Class 1: 0.0952
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.8477
+    - Synthetic: 2.1109
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4800
+    - SVC : 0.5150
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4900
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4800
+    - SVC : 0.5150
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4900
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5250
+    - KNN : 0.4850
+    - SVC : 0.5300
+
+  - classifier performance on synthetic data 
+    - MDM : 0.4550
+    - KNN : 0.5000
+    - SVC : 0.5000
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 74.9117 / 16.4215 (Ratio: 0.2192)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.2203
+    - Class 1: 0.2181
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.6564
+    - Synthetic: 2.5913
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4650
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.5200
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4650
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.4950
+    - SVC : 0.5200
+
+======================================================================
+Processing LOSO Fold 12/12 (test_subject_54)
+======================================================================
+Using device: mps
+Subject metadata extracted: 12 unique subjects found.
+Using label mapping: {'right_hand': 0, 'left_hand': 1}
+
+--- Performing LOSO Split: Excluding Subject 54 ---
+Data split result: Train=2200, Test=200
+
+--- Verifying Train SPD properties ---
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Verifying Test SPD properties ---
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+
+--- Apply Riemannian parallel transport ---
+Fitting transport on 2200 training samples...
+Transforming training and test data...
+Verifying SPD properties after transport...
+Checking 2200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Checking 200 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Transport applied.
+
+--- Creating dataloaders ---
+Dataloaders created: Train batches=17, Test batches=2.
+
+--- Classifier Performance ---
+
+  - classifier performance on baseline (no augmentation) data 
+    - MDM : 0.5000
+    - KNN : 0.5150
+    - SVC : 0.5050
+
+  Training class-specific models for test_subject_54...
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.2674, Recon = 14.2647, Beta = 0.0001,KL = 26.8829, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.5376, Recon = 12.2911, Beta = 0.0068,KL = 36.4474, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.7439, Recon = 11.3890, Beta = 0.0134,KL = 26.4291, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.0689, Recon = 10.7273, Beta = 0.0201,KL = 16.9998, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.7349, Recon = 10.4236, Beta = 0.0268,KL = 11.6375, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.5417, Recon = 10.2605, Beta = 0.0334,KL = 8.4150, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.4880, Recon = 10.2057, Beta = 0.0401,KL = 7.0432, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 70: Loss = 10.4033, Recon = 10.1162, Beta = 0.0467,KL = 6.1412, LR = 0.000100, Patience = 4, DL = 0.000000000
+Epoch 80: Loss = 10.3796, Recon = 10.0878, Beta = 0.0534,KL = 5.4645, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.3262, Recon = 10.0176, Beta = 0.0601,KL = 5.1376, LR = 0.000100, Patience = 0, DL = 0.000000000
+Using 1e-05 as epsilon
+Reference point set on device mps:0 with shape torch.Size([62, 62])
+Epoch 0: Loss = 14.2957, Recon = 14.2931, Beta = 0.0001,KL = 26.4483, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 10: Loss = 12.5720, Recon = 12.3295, Beta = 0.0068,KL = 35.8486, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 20: Loss = 11.8231, Recon = 11.4817, Beta = 0.0134,KL = 25.4296, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 30: Loss = 11.1933, Recon = 10.8709, Beta = 0.0201,KL = 16.0508, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 40: Loss = 10.7560, Recon = 10.4784, Beta = 0.0268,KL = 10.3764, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 50: Loss = 10.5141, Recon = 10.2697, Beta = 0.0334,KL = 7.3140, LR = 0.000100, Patience = 0, DL = 0.000000000
+Epoch 60: Loss = 10.4562, Recon = 10.2039, Beta = 0.0401,KL = 6.2952, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 70: Loss = 10.4123, Recon = 10.1478, Beta = 0.0467,KL = 5.6581, LR = 0.000100, Patience = 1, DL = 0.000000000
+Epoch 80: Loss = 10.3939, Recon = 10.1256, Beta = 0.0534,KL = 5.0236, LR = 0.000100, Patience = 5, DL = 0.000000000
+Epoch 90: Loss = 10.3588, Recon = 10.0766, Beta = 0.0601,KL = 4.6976, LR = 0.000100, Patience = 0, DL = 0.000000000
+Generating for Class 0 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PriorGenerator: Generating 5000 novel samples per class...
+Checking 5000 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 10000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.5150
+    - SVC : 0.5000
+
+  - classifier performance on synthetic data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4950
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 70.4270 / 6.0182 (Ratio: 0.0855)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.0880
+    - Class 1: 0.0828
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 14.2419
+    - Synthetic: 2.1718
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5200
+    - SVC : 0.5300
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5200
+    - SVC : 0.5300
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Generating for Class 0 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Generating for Class 1 (Model: RVAE)
+
+
+PosteriorGenerator: Generating 5 synthetic samples per real sample (diversity: 2.2)...
+Checking 5500 matrices for SPD properties...
+Non-symmetric matrices: 0 (0.00%)
+Non-positive definite matrices: 0 (0.00%)
+Total synthetic samples generated across all classes: 11000
+
+--- Classifier Performance AUGMENTED ---
+
+  - classifier performance on augmented data 
+    - MDM : 0.5000
+    - KNN : 0.5150
+    - SVC : 0.5250
+
+  - classifier performance on synthetic data 
+    - MDM : 0.4950
+    - KNN : 0.5000
+    - SVC : 0.4950
+
+
+--- Running Quality and Integrity Analysis ---
+
+  --- Analysis Results ---
+  - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
+  - Global Variance (Original / Synthetic): 70.4270 / 14.8425 (Ratio: 0.2108)
+  - Per-Class Variance Ratio (Synthetic/Original):
+    - Class 0: 0.2185
+    - Class 1: 0.2028
+  - Geometric Diversity (Mean Intra-Class Distance):
+    - Original: 13.9168
+    - Synthetic: 2.7229
+
+
+--- Running Scrambled Label Sanity Check ---
+
+  - classifier performance on real scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4900
+
+  - classifier performance on synthetic scrambled data 
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+Scrambled Label Test Results (should be near chance level):
+  - Real Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.4900
+  - Synthetic Data with Scrambled Labels:
+    - MDM : 0.5000
+    - KNN : 0.5000
+    - SVC : 0.5000
+
+Summary results saved to ./results/rvae_cross_all_subject_FINAL/results_data/rvae_cross_all_subject_FINAL_loso_summary.csv
+         Generator         Classifier           Baseline          Augmented Improvement (augmented)  p-value (vs. Aug)     Synthetic-Only Improvement (synthetic)  p-value (vs. Synth)
+             prior                MDM    0.5000 ± 0.0000    0.5004 ± 0.0092                 +0.0004             1.0000             0.4879                  -0.0121              0.2500
+             prior                KNN    0.5025 ± 0.0153    0.5008 ± 0.0181                 -0.0017             0.7500             0.5000                  -0.0025              0.4160
+             prior                SVC    0.4746 ± 0.0406    0.4788 ± 0.0367                 +0.0042             0.2969             0.4912                  +0.0167              0.2915
+         posterior                MDM    0.5000 ± 0.0000    0.5008 ± 0.0147                 +0.0008             0.5938             0.4850                  -0.0150              0.1250
+         posterior                KNN    0.5025 ± 0.0153    0.5012 ± 0.0153                 -0.0013             0.2500             0.5000                  -0.0025              0.4160
+         posterior                SVC    0.4746 ± 0.0406    0.4817 ± 0.0402                 +0.0071             0.0703             0.4921                  +0.0175              0.2583
+Readable summary saved to ./results/rvae_cross_all_subject_FINAL/results_data/rvae_cross_all_subject_FINAL_loso_summary.txt
+Detailed results saved to ./results/rvae_cross_all_subject_FINAL/results_data/rvae_cross_all_subject_FINAL_loso_details.json
+
+Full evaluation results dictionary saved as a pickle object to: ./results/rvae_cross_all_subject_FINAL_full_results.pkl
+
+Experiment rvae_cross_all_subject_FINAL finished. Results are in ./results/rvae_cross_all_subject_FINAL/results_data
