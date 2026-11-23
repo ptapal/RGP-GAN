@@ -335,12 +335,22 @@ class SGAN(BaseVAE):
         return distances
 
     # adding reconstruction term; forgotten before
-    def loss_function(self, d_logit_fake, mu, logvar, beta, recon_x, x, recon_weight=1.0):
+    def loss_function(self, d_logit_fake, mu, logvar, beta, recon_x, x, h_decoded_tangent, gamma, recon_weight=1.0):
         kl_loss = -0.5 * torch.mean(torch.sum(1 + logvar - mu.pow(2) - logvar.exp(), dim=1))
         g_adv_loss = F.binary_cross_entropy_with_logits(d_logit_fake, torch.ones_like(d_logit_fake))
         recon_loss = torch.mean(self.distance_riemann_pytorch(recon_x, x) ** 2)
-        total_loss = g_adv_loss + beta * kl_loss + recon_weight * recon_loss
-        return total_loss, g_adv_loss, kl_loss, recon_loss
+
+        # polices decoder output scale under prior sampling; SGAN's gamma was unused before
+        diversity_loss = torch.tensor(0.0, device=x.device)
+        if x.size(0) > self.spd_dim and h_decoded_tangent.shape[1] > 0:
+            cov_h_decoded = torch.cov(h_decoded_tangent.T)
+            eps_eye = torch.eye(cov_h_decoded.shape[0], device=cov_h_decoded.device) * 1e-6
+            log_det_cov = torch.logdet(cov_h_decoded + eps_eye)
+            if not (torch.isnan(log_det_cov) or torch.isinf(log_det_cov)):
+                diversity_loss = -log_det_cov
+
+        total_loss = g_adv_loss + beta * kl_loss + recon_weight * recon_loss + gamma * diversity_loss
+        return total_loss, g_adv_loss, kl_loss, recon_loss, diversity_loss
     
     
 
@@ -376,8 +386,8 @@ class SGAN(BaseVAE):
                 recon_x, z, mu, logvar, h_enc, h_dec = self(data)
 
                 d_logit_fake = self.discriminator(h_dec)
-                # ties decoder output scale to real data; loss had none before, so generator scale was unconstrained
-                g_loss, g_adv, kl, recon = self.loss_function(d_logit_fake, mu, logvar, beta, recon_x, data)
+                # ties decoder output scale to real data; loss had none before, so generator scale was unconstrained; adding gamma
+                g_loss, g_adv, kl, recon, div = self.loss_function(d_logit_fake, mu, logvar, beta, recon_x, data, h_dec, gamma)
 
                 opt_G.zero_grad()
                 g_loss.backward()
