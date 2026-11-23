@@ -57,28 +57,27 @@ Dataloaders created: Train batches=40, Test batches=4.
   Training class-specific models for test_subject_1...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.5775, D=1.4905, KL=22.1694, LR=0.000100, Patience=0
-Epoch 10: G=40.4471, D=1.2246, KL=15.6186, LR=0.000100, Patience=0
-Epoch 20: G=28.7234, D=1.3636, KL=22.5799, LR=0.000100, Patience=0
-Epoch 30: G=27.4969, D=1.4642, KL=22.2645, LR=0.000100, Patience=0
-Epoch 40: G=27.0746, D=1.4605, KL=19.3109, LR=0.000100, Patience=0
-Epoch 50: G=26.8744, D=1.4314, KL=16.7582, LR=0.000100, Patience=0
-Epoch 60: G=26.7596, D=1.4156, KL=14.7161, LR=0.000100, Patience=0
-Epoch 70: G=26.7266, D=1.3852, KL=13.0151, LR=0.000100, Patience=0
-Epoch 80: G=26.6933, D=1.3699, KL=11.5927, LR=0.000100, Patience=0
-Epoch 90: G=26.6924, D=1.3533, KL=10.3508, LR=0.000100, Patience=0
+Epoch 0: G=90.7464, D=1.4905, KL=22.1633, LR=0.000100, Patience=0
+Epoch 10: G=20.1783, D=1.2201, KL=15.4676, LR=0.000100, Patience=0
+Epoch 20: G=5.2934, D=1.6162, KL=28.4811, LR=0.000100, Patience=0
+Epoch 30: G=3.2089, D=2.3609, KL=36.9873, LR=0.000100, Patience=0
+Epoch 40: G=3.1315, D=2.1467, KL=29.2917, LR=0.000100, Patience=5
+Epoch 50: G=3.0703, D=2.1310, KL=22.5064, LR=0.000100, Patience=0
+Epoch 60: G=3.0230, D=2.1110, KL=17.4183, LR=0.000100, Patience=0
+Epoch 70: G=3.0656, D=1.8556, KL=13.5197, LR=0.000100, Patience=10
+Epoch 80: G=3.0220, D=1.7580, KL=10.6629, LR=0.000100, Patience=0
+Epoch 90: G=2.9869, D=1.6863, KL=8.4743, LR=0.000100, Patience=0
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.0682, D=1.4858, KL=22.2688, LR=0.000100, Patience=0
-Epoch 10: G=40.4186, D=1.2164, KL=15.7022, LR=0.000100, Patience=0
-Epoch 20: G=28.7496, D=1.3586, KL=22.8358, LR=0.000100, Patience=0
-Epoch 30: G=27.5197, D=1.4654, KL=22.2453, LR=0.000100, Patience=0
-Epoch 40: G=27.1115, D=1.4718, KL=19.5434, LR=0.000100, Patience=0
-Epoch 50: G=26.8942, D=1.4291, KL=16.9198, LR=0.000100, Patience=0
-Epoch 60: G=26.7571, D=1.4095, KL=14.8543, LR=0.000100, Patience=0
-Epoch 70: G=26.7236, D=1.3835, KL=13.0792, LR=0.000100, Patience=0
-Epoch 80: G=26.7243, D=1.3653, KL=11.6337, LR=0.000100, Patience=2
-Epoch 90: G=26.6991, D=1.3520, KL=10.4215, LR=0.000100, Patience=0
+Epoch 0: G=90.2159, D=1.4857, KL=22.2631, LR=0.000100, Patience=0
+Epoch 10: G=20.1475, D=1.2111, KL=15.5577, LR=0.000100, Patience=0
+Epoch 20: G=5.2398, D=1.6849, KL=29.1907, LR=0.000100, Patience=0
+Epoch 30: G=3.2472, D=2.4197, KL=37.1027, LR=0.000100, Patience=0
+Epoch 40: G=3.1820, D=2.1259, KL=29.3268, LR=0.000100, Patience=4
+Epoch 50: G=3.2195, D=1.9119, KL=22.5400, LR=0.000100, Patience=8
+Epoch 60: G=3.1342, D=1.9061, KL=17.4052, LR=0.000100, Patience=18
+Epoch 70: G=3.1162, D=1.8863, KL=14.7449, LR=0.000050, Patience=28
+Early stopping at epoch 72
 Generating for Class 0 (Model: SGAN)
 
 
@@ -98,27 +97,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.9300
+    - MDM : 0.9275
     - KNN : 0.9100
-    - SVC : 0.8750
+    - SVC : 0.9525
 
   - classifier performance on synthetic data 
-    - MDM : 0.9150
-    - KNN : 0.5200
-    - SVC : 0.8425
+    - MDM : 0.8575
+    - KNN : 0.5000
+    - SVC : 0.9575
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2071 / 0.9456 (Ratio: 4.5660)
+  - Global Variance (Original / Synthetic): 0.2071 / 3.3691 (Ratio: 16.2680)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.7228
-    - Class 1: 4.4102
+    - Class 0: 13.6886
+    - Class 1: 18.8317
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.9107
-    - Synthetic: 5.5876
+    - Synthetic: 6.2297
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -129,18 +128,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.6525
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.7225
-    - KNN : 0.4825
-    - SVC : 0.6625
+    - MDM : 0.5050
+    - KNN : 0.6400
+    - SVC : 0.5550
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.5550
     - KNN : 0.4850
     - SVC : 0.6525
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.7225
-    - KNN : 0.4825
-    - SVC : 0.6625
+    - MDM : 0.5050
+    - KNN : 0.6400
+    - SVC : 0.5550
 Generating for Class 0 (Model: SGAN)
 
 
@@ -160,27 +159,27 @@ Total synthetic samples generated across all classes: 26000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.9500
-    - KNN : 0.9100
-    - SVC : 0.8975
+    - MDM : 0.9625
+    - KNN : 0.9500
+    - SVC : 0.9875
 
   - classifier performance on synthetic data 
-    - MDM : 0.9500
-    - KNN : 0.8375
-    - SVC : 0.8575
+    - MDM : 0.9625
+    - KNN : 0.9500
+    - SVC : 0.9600
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2071 / 0.2436 (Ratio: 1.1762)
+  - Global Variance (Original / Synthetic): 0.2071 / 0.1871 (Ratio: 0.9033)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1790
-    - Class 1: 1.1735
+    - Class 0: 0.9145
+    - Class 1: 0.8921
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.9375
-    - Synthetic: 2.5618
+    - Synthetic: 0.8606
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -191,18 +190,18 @@ Total synthetic samples generated across all classes: 26000
     - SVC : 0.6375
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5725
-    - KNN : 0.5100
-    - SVC : 0.4475
+    - MDM : 0.5500
+    - KNN : 0.4875
+    - SVC : 0.6350
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.6350
     - KNN : 0.4925
     - SVC : 0.6375
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5725
-    - KNN : 0.5100
-    - SVC : 0.4475
+    - MDM : 0.5500
+    - KNN : 0.4875
+    - SVC : 0.6350
 
 ======================================================================
 Processing LOSO Fold 2/12 (test_subject_2)
@@ -249,28 +248,27 @@ Dataloaders created: Train batches=40, Test batches=4.
   Training class-specific models for test_subject_2...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.7601, D=1.4779, KL=22.3899, LR=0.000100, Patience=0
-Epoch 10: G=40.4527, D=1.2176, KL=15.7098, LR=0.000100, Patience=0
-Epoch 20: G=28.7394, D=1.3574, KL=22.7414, LR=0.000100, Patience=0
-Epoch 30: G=27.5084, D=1.4589, KL=22.4164, LR=0.000100, Patience=0
-Epoch 40: G=27.0914, D=1.4587, KL=19.3626, LR=0.000100, Patience=0
-Epoch 50: G=26.8736, D=1.4289, KL=16.8438, LR=0.000100, Patience=0
-Epoch 60: G=26.7726, D=1.4141, KL=14.8529, LR=0.000100, Patience=0
-Epoch 70: G=26.7325, D=1.3841, KL=13.1444, LR=0.000100, Patience=3
-Epoch 80: G=26.7016, D=1.3693, KL=11.7014, LR=0.000100, Patience=0
-Epoch 90: G=26.7051, D=1.3523, KL=10.4507, LR=0.000100, Patience=6
+Epoch 0: G=90.9253, D=1.4778, KL=22.3827, LR=0.000100, Patience=0
+Epoch 10: G=20.1874, D=1.2129, KL=15.5568, LR=0.000100, Patience=0
+Epoch 20: G=5.2990, D=1.6000, KL=28.6950, LR=0.000100, Patience=0
+Epoch 30: G=3.2296, D=2.2918, KL=37.0835, LR=0.000100, Patience=0
+Epoch 40: G=3.1801, D=2.0353, KL=29.3813, LR=0.000100, Patience=1
+Epoch 50: G=3.1385, D=1.9750, KL=22.6243, LR=0.000100, Patience=1
+Epoch 60: G=3.0429, D=2.0793, KL=17.4852, LR=0.000100, Patience=0
+Epoch 70: G=3.0427, D=1.8834, KL=13.5181, LR=0.000100, Patience=0
+Epoch 80: G=3.0236, D=1.7592, KL=10.6615, LR=0.000100, Patience=8
+Epoch 90: G=2.9544, D=1.7174, KL=8.4543, LR=0.000100, Patience=0
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.0137, D=1.4778, KL=22.3545, LR=0.000100, Patience=0
-Epoch 10: G=40.4421, D=1.2106, KL=15.7568, LR=0.000100, Patience=0
-Epoch 20: G=28.7361, D=1.3541, KL=22.9785, LR=0.000100, Patience=0
-Epoch 30: G=27.4908, D=1.4836, KL=22.4075, LR=0.000100, Patience=0
-Epoch 40: G=27.0942, D=1.4785, KL=19.5300, LR=0.000100, Patience=0
-Epoch 50: G=26.8886, D=1.4287, KL=16.8786, LR=0.000100, Patience=0
-Epoch 60: G=26.7571, D=1.4089, KL=14.7999, LR=0.000100, Patience=0
-Epoch 70: G=26.7204, D=1.3834, KL=13.0489, LR=0.000100, Patience=0
-Epoch 80: G=26.7222, D=1.3646, KL=11.6048, LR=0.000100, Patience=2
-Epoch 90: G=26.7043, D=1.3499, KL=10.4066, LR=0.000100, Patience=6
+Epoch 0: G=90.1716, D=1.4776, KL=22.3478, LR=0.000100, Patience=0
+Epoch 10: G=20.1694, D=1.2052, KL=15.6113, LR=0.000100, Patience=0
+Epoch 20: G=5.2243, D=1.6613, KL=29.3750, LR=0.000100, Patience=0
+Epoch 30: G=3.2203, D=2.5253, KL=37.2351, LR=0.000100, Patience=0
+Epoch 40: G=3.2202, D=2.0146, KL=29.4393, LR=0.000100, Patience=3
+Epoch 50: G=3.1827, D=1.9614, KL=22.5429, LR=0.000100, Patience=8
+Epoch 60: G=3.1507, D=1.8374, KL=17.4689, LR=0.000100, Patience=18
+Epoch 70: G=3.1304, D=1.7985, KL=14.6093, LR=0.000050, Patience=28
+Early stopping at epoch 72
 Generating for Class 0 (Model: SGAN)
 
 
@@ -290,27 +288,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.9250
-    - KNN : 0.8850
-    - SVC : 0.8325
+    - MDM : 0.9275
+    - KNN : 0.8950
+    - SVC : 0.9425
 
   - classifier performance on synthetic data 
-    - MDM : 0.9200
-    - KNN : 0.4675
-    - SVC : 0.7525
+    - MDM : 0.9250
+    - KNN : 0.5000
+    - SVC : 0.8625
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2052 / 0.9073 (Ratio: 4.4221)
+  - Global Variance (Original / Synthetic): 0.2052 / 2.6841 (Ratio: 13.0826)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.4086
-    - Class 1: 4.4356
+    - Class 0: 7.2541
+    - Class 1: 18.9087
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.9145
-    - Synthetic: 5.5521
+    - Synthetic: 6.2103
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -321,18 +319,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.4125
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5550
-    - KNN : 0.3725
-    - SVC : 0.4050
+    - MDM : 0.5000
+    - KNN : 0.5250
+    - SVC : 0.6700
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.3725
     - KNN : 0.5475
     - SVC : 0.4125
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5550
-    - KNN : 0.3725
-    - SVC : 0.4050
+    - MDM : 0.5000
+    - KNN : 0.5250
+    - SVC : 0.6700
 Generating for Class 0 (Model: SGAN)
 
 
@@ -352,27 +350,27 @@ Total synthetic samples generated across all classes: 26000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.9450
-    - KNN : 0.8875
-    - SVC : 0.8475
+    - MDM : 0.9275
+    - KNN : 0.8750
+    - SVC : 0.9650
 
   - classifier performance on synthetic data 
-    - MDM : 0.9475
-    - KNN : 0.7600
-    - SVC : 0.7850
+    - MDM : 0.9200
+    - KNN : 0.8800
+    - SVC : 0.8250
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2052 / 0.2406 (Ratio: 1.1728)
+  - Global Variance (Original / Synthetic): 0.2052 / 0.1919 (Ratio: 0.9354)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1697
-    - Class 1: 1.1760
+    - Class 0: 0.9951
+    - Class 1: 0.8757
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.9387
-    - Synthetic: 2.5862
+    - Synthetic: 0.8856
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -383,18 +381,18 @@ Total synthetic samples generated across all classes: 26000
     - SVC : 0.3750
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.6575
-    - KNN : 0.5350
-    - SVC : 0.3350
+    - MDM : 0.5675
+    - KNN : 0.4850
+    - SVC : 0.4975
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.3375
     - KNN : 0.5575
     - SVC : 0.3750
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.6575
-    - KNN : 0.5350
-    - SVC : 0.3350
+    - MDM : 0.5675
+    - KNN : 0.4850
+    - SVC : 0.4975
 
 ======================================================================
 Processing LOSO Fold 3/12 (test_subject_3)
@@ -441,28 +439,26 @@ Dataloaders created: Train batches=40, Test batches=4.
   Training class-specific models for test_subject_3...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.6837, D=1.4856, KL=22.3225, LR=0.000100, Patience=0
-Epoch 10: G=40.3554, D=1.2296, KL=15.7012, LR=0.000100, Patience=0
-Epoch 20: G=28.6942, D=1.3650, KL=22.7909, LR=0.000100, Patience=0
-Epoch 30: G=27.4936, D=1.4403, KL=22.3692, LR=0.000100, Patience=0
-Epoch 40: G=27.0611, D=1.4576, KL=19.1785, LR=0.000100, Patience=0
-Epoch 50: G=26.8589, D=1.4242, KL=16.6000, LR=0.000100, Patience=0
-Epoch 60: G=26.7625, D=1.4104, KL=14.5900, LR=0.000100, Patience=0
-Epoch 70: G=26.7230, D=1.3830, KL=12.9267, LR=0.000100, Patience=3
-Epoch 80: G=26.6819, D=1.3687, KL=11.4953, LR=0.000100, Patience=0
-Epoch 90: G=26.6907, D=1.3504, KL=10.2532, LR=0.000100, Patience=6
+Epoch 0: G=90.8730, D=1.4855, KL=22.3154, LR=0.000100, Patience=0
+Epoch 10: G=20.0854, D=1.2249, KL=15.5502, LR=0.000100, Patience=0
+Epoch 20: G=5.2416, D=1.6121, KL=28.8177, LR=0.000100, Patience=0
+Epoch 30: G=3.1896, D=2.3359, KL=37.1663, LR=0.000100, Patience=0
+Epoch 40: G=3.1551, D=2.0112, KL=29.3531, LR=0.000100, Patience=5
+Epoch 50: G=3.0956, D=2.0086, KL=22.3986, LR=0.000100, Patience=1
+Epoch 60: G=3.0468, D=1.9908, KL=17.3360, LR=0.000100, Patience=11
+Epoch 70: G=3.0071, D=1.9001, KL=13.4899, LR=0.000100, Patience=4
+Epoch 80: G=2.9826, D=1.7533, KL=10.6377, LR=0.000100, Patience=9
+Epoch 90: G=2.9445, D=1.6434, KL=8.4584, LR=0.000100, Patience=0
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.0641, D=1.4806, KL=22.3110, LR=0.000100, Patience=0
-Epoch 10: G=40.3464, D=1.2145, KL=15.7386, LR=0.000100, Patience=0
-Epoch 20: G=28.7119, D=1.3551, KL=23.0559, LR=0.000100, Patience=0
-Epoch 30: G=27.5012, D=1.4637, KL=22.4051, LR=0.000100, Patience=0
-Epoch 40: G=27.0928, D=1.4643, KL=19.3887, LR=0.000100, Patience=0
-Epoch 50: G=26.8780, D=1.4236, KL=16.7225, LR=0.000100, Patience=0
-Epoch 60: G=26.7524, D=1.4045, KL=14.5975, LR=0.000100, Patience=0
-Epoch 70: G=26.7159, D=1.3808, KL=12.8707, LR=0.000100, Patience=0
-Epoch 80: G=26.7129, D=1.3663, KL=11.4506, LR=0.000100, Patience=2
-Epoch 90: G=26.6892, D=1.3494, KL=10.2659, LR=0.000100, Patience=0
+Epoch 0: G=90.2244, D=1.4806, KL=22.3049, LR=0.000100, Patience=0
+Epoch 10: G=20.0652, D=1.2091, KL=15.5935, LR=0.000100, Patience=0
+Epoch 20: G=5.1717, D=1.6900, KL=29.5440, LR=0.000100, Patience=0
+Epoch 30: G=3.2252, D=2.4521, KL=37.3432, LR=0.000100, Patience=0
+Epoch 40: G=3.2330, D=1.8999, KL=29.4625, LR=0.000100, Patience=4
+Epoch 50: G=3.2042, D=1.8815, KL=22.6205, LR=0.000100, Patience=14
+Epoch 60: G=3.1587, D=1.8383, KL=17.8983, LR=0.000050, Patience=24
+Early stopping at epoch 66
 Generating for Class 0 (Model: SGAN)
 
 
@@ -482,27 +478,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.8225
-    - KNN : 0.8150
-    - SVC : 0.8050
+    - MDM : 0.7900
+    - KNN : 0.8175
+    - SVC : 0.8525
 
   - classifier performance on synthetic data 
-    - MDM : 0.7900
-    - KNN : 0.5775
-    - SVC : 0.7600
+    - MDM : 0.7675
+    - KNN : 0.5000
+    - SVC : 0.7925
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2056 / 0.9633 (Ratio: 4.6862)
+  - Global Variance (Original / Synthetic): 0.2056 / 3.0580 (Ratio: 14.8758)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.8927
-    - Class 1: 4.4812
+    - Class 0: 11.6057
+    - Class 1: 18.1234
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.8576
-    - Synthetic: 5.6385
+    - Synthetic: 6.2995
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -513,18 +509,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.4850
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5500
-    - KNN : 0.3700
-    - SVC : 0.5300
+    - MDM : 0.4975
+    - KNN : 0.5175
+    - SVC : 0.5325
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.4175
     - KNN : 0.4675
     - SVC : 0.4850
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5500
-    - KNN : 0.3700
-    - SVC : 0.5300
+    - MDM : 0.4975
+    - KNN : 0.5175
+    - SVC : 0.5325
 Generating for Class 0 (Model: SGAN)
 
 
@@ -544,27 +540,27 @@ Total synthetic samples generated across all classes: 26000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.8325
-    - KNN : 0.8150
-    - SVC : 0.7875
+    - MDM : 0.7875
+    - KNN : 0.7800
+    - SVC : 0.8600
 
   - classifier performance on synthetic data 
-    - MDM : 0.8300
-    - KNN : 0.7800
-    - SVC : 0.7150
+    - MDM : 0.7825
+    - KNN : 0.7775
+    - SVC : 0.7875
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2056 / 0.2416 (Ratio: 1.1755)
+  - Global Variance (Original / Synthetic): 0.2056 / 0.1939 (Ratio: 0.9431)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1742
-    - Class 1: 1.1768
+    - Class 0: 0.9322
+    - Class 1: 0.9538
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.9387
-    - Synthetic: 2.5686
+    - Synthetic: 0.8974
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -575,18 +571,18 @@ Total synthetic samples generated across all classes: 26000
     - SVC : 0.3400
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.6575
-    - KNN : 0.4900
-    - SVC : 0.6125
+    - MDM : 0.6825
+    - KNN : 0.5300
+    - SVC : 0.5350
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.2775
     - KNN : 0.5250
     - SVC : 0.3400
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.6575
-    - KNN : 0.4900
-    - SVC : 0.6125
+    - MDM : 0.6825
+    - KNN : 0.5300
+    - SVC : 0.5350
 
 ======================================================================
 Processing LOSO Fold 4/12 (test_subject_4)
@@ -633,28 +629,25 @@ Dataloaders created: Train batches=40, Test batches=4.
   Training class-specific models for test_subject_4...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.7871, D=1.4773, KL=22.3959, LR=0.000100, Patience=0
-Epoch 10: G=40.4000, D=1.2226, KL=15.7175, LR=0.000100, Patience=0
-Epoch 20: G=28.7268, D=1.3635, KL=22.7785, LR=0.000100, Patience=0
-Epoch 30: G=27.5144, D=1.4628, KL=22.4889, LR=0.000100, Patience=0
-Epoch 40: G=27.0941, D=1.4567, KL=19.3863, LR=0.000100, Patience=0
-Epoch 50: G=26.8811, D=1.4303, KL=16.7755, LR=0.000100, Patience=0
-Epoch 60: G=26.7787, D=1.4096, KL=14.7539, LR=0.000100, Patience=0
-Epoch 70: G=26.7374, D=1.3824, KL=13.0862, LR=0.000100, Patience=3
-Epoch 80: G=26.7077, D=1.3688, KL=11.6224, LR=0.000100, Patience=3
-Epoch 90: G=26.7070, D=1.3504, KL=10.3929, LR=0.000100, Patience=6
+Epoch 0: G=90.9586, D=1.4772, KL=22.3898, LR=0.000100, Patience=0
+Epoch 10: G=20.1362, D=1.2179, KL=15.5662, LR=0.000100, Patience=0
+Epoch 20: G=5.2805, D=1.6034, KL=28.8144, LR=0.000100, Patience=0
+Epoch 30: G=3.2180, D=2.4239, KL=37.2025, LR=0.000100, Patience=0
+Epoch 40: G=3.1190, D=2.3175, KL=29.6106, LR=0.000100, Patience=5
+Epoch 50: G=3.1562, D=1.9995, KL=22.6400, LR=0.000100, Patience=9
+Epoch 60: G=3.2749, D=1.7480, KL=18.2866, LR=0.000050, Patience=19
+Epoch 70: G=3.2432, D=1.7286, KL=15.8882, LR=0.000050, Patience=29
+Early stopping at epoch 71
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=107.7284, D=1.4709, KL=22.3645, LR=0.000100, Patience=0
-Epoch 10: G=40.3952, D=1.2087, KL=15.8192, LR=0.000100, Patience=0
-Epoch 20: G=28.7394, D=1.3535, KL=23.1244, LR=0.000100, Patience=0
-Epoch 30: G=27.4951, D=1.4919, KL=22.4729, LR=0.000100, Patience=0
-Epoch 40: G=27.0964, D=1.4823, KL=19.4622, LR=0.000100, Patience=0
-Epoch 50: G=26.8786, D=1.4290, KL=16.8420, LR=0.000100, Patience=0
-Epoch 60: G=26.7536, D=1.4071, KL=14.6903, LR=0.000100, Patience=0
-Epoch 70: G=26.7190, D=1.3808, KL=12.9826, LR=0.000100, Patience=0
-Epoch 80: G=26.7171, D=1.3672, KL=11.5526, LR=0.000100, Patience=2
-Epoch 90: G=26.6950, D=1.3494, KL=10.3773, LR=0.000100, Patience=4
+Epoch 0: G=89.8978, D=1.4710, KL=22.3586, LR=0.000100, Patience=0
+Epoch 10: G=20.1164, D=1.2035, KL=15.6777, LR=0.000100, Patience=0
+Epoch 20: G=5.2021, D=1.6746, KL=29.6649, LR=0.000100, Patience=0
+Epoch 30: G=3.2308, D=2.5104, KL=37.3311, LR=0.000100, Patience=0
+Epoch 40: G=3.3111, D=1.7899, KL=29.4880, LR=0.000100, Patience=4
+Epoch 50: G=3.2342, D=1.8709, KL=22.6860, LR=0.000100, Patience=14
+Epoch 60: G=3.2179, D=1.7840, KL=18.1054, LR=0.000050, Patience=24
+Early stopping at epoch 66
 Generating for Class 0 (Model: SGAN)
 
 
@@ -674,27 +667,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.8975
+    - MDM : 0.8400
     - KNN : 0.7850
-    - SVC : 0.8000
+    - SVC : 0.7550
 
   - classifier performance on synthetic data 
-    - MDM : 0.8900
-    - KNN : 0.5050
-    - SVC : 0.7475
+    - MDM : 0.8375
+    - KNN : 0.5475
+    - SVC : 0.7625
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2061 / 0.9399 (Ratio: 4.5597)
+  - Global Variance (Original / Synthetic): 0.2061 / 3.7438 (Ratio: 18.1631)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.8027
-    - Class 1: 4.3165
+    - Class 0: 18.4252
+    - Class 1: 17.9008
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.8552
-    - Synthetic: 5.6548
+    - Synthetic: 7.3466
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -705,18 +698,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.4975
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5325
-    - KNN : 0.3375
-    - SVC : 0.3300
+    - MDM : 0.5025
+    - KNN : 0.5500
+    - SVC : 0.5650
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.4125
     - KNN : 0.4750
     - SVC : 0.4975
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5325
-    - KNN : 0.3375
-    - SVC : 0.3300
+    - MDM : 0.5025
+    - KNN : 0.5500
+    - SVC : 0.5650
 Generating for Class 0 (Model: SGAN)
 
 
@@ -736,27 +729,27 @@ Total synthetic samples generated across all classes: 26000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.8900
-    - KNN : 0.7850
-    - SVC : 0.7475
+    - MDM : 0.8100
+    - KNN : 0.8025
+    - SVC : 0.8475
 
   - classifier performance on synthetic data 
-    - MDM : 0.8925
-    - KNN : 0.6175
-    - SVC : 0.7250
+    - MDM : 0.7825
+    - KNN : 0.7950
+    - SVC : 0.7425
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2061 / 0.2415 (Ratio: 1.1717)
+  - Global Variance (Original / Synthetic): 0.2061 / 0.1883 (Ratio: 0.9136)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1694
-    - Class 1: 1.1741
+    - Class 0: 0.8814
+    - Class 1: 0.9458
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.9583
-    - Synthetic: 2.5674
+    - Synthetic: 0.9788
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -767,18 +760,18 @@ Total synthetic samples generated across all classes: 26000
     - SVC : 0.5500
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5550
-    - KNN : 0.4375
-    - SVC : 0.7250
+    - MDM : 0.4450
+    - KNN : 0.5050
+    - SVC : 0.5375
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.4050
     - KNN : 0.5625
     - SVC : 0.5500
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5550
-    - KNN : 0.4375
-    - SVC : 0.7250
+    - MDM : 0.4450
+    - KNN : 0.5050
+    - SVC : 0.5375
 
 ======================================================================
 Processing LOSO Fold 5/12 (test_subject_5)
@@ -825,28 +818,26 @@ Dataloaders created: Train batches=40, Test batches=4.
   Training class-specific models for test_subject_5...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.7936, D=1.4819, KL=22.3656, LR=0.000100, Patience=0
-Epoch 10: G=40.4003, D=1.2194, KL=15.6568, LR=0.000100, Patience=0
-Epoch 20: G=28.7354, D=1.3504, KL=22.7386, LR=0.000100, Patience=0
-Epoch 30: G=27.4992, D=1.4619, KL=22.5385, LR=0.000100, Patience=0
-Epoch 40: G=27.0829, D=1.4584, KL=19.5263, LR=0.000100, Patience=0
-Epoch 50: G=26.8754, D=1.4272, KL=16.8760, LR=0.000100, Patience=0
-Epoch 60: G=26.7824, D=1.4073, KL=14.8698, LR=0.000100, Patience=0
-Epoch 70: G=26.7292, D=1.3807, KL=13.2075, LR=0.000100, Patience=0
-Epoch 80: G=26.7145, D=1.3674, KL=11.7399, LR=0.000100, Patience=3
-Epoch 90: G=26.7046, D=1.3482, KL=10.4908, LR=0.000100, Patience=6
+Epoch 0: G=90.9692, D=1.4818, KL=22.3588, LR=0.000100, Patience=0
+Epoch 10: G=20.1311, D=1.2148, KL=15.5052, LR=0.000100, Patience=0
+Epoch 20: G=5.2882, D=1.6035, KL=28.6883, LR=0.000100, Patience=0
+Epoch 30: G=3.2313, D=2.4162, KL=37.1653, LR=0.000100, Patience=0
+Epoch 40: G=3.1539, D=2.2384, KL=29.5676, LR=0.000100, Patience=5
+Epoch 50: G=3.1944, D=1.9337, KL=22.7050, LR=0.000100, Patience=9
+Epoch 60: G=3.1299, D=1.8706, KL=17.4535, LR=0.000100, Patience=3
+Epoch 70: G=3.0156, D=1.8885, KL=13.5593, LR=0.000100, Patience=13
+Epoch 80: G=3.1035, D=1.6077, KL=10.9989, LR=0.000050, Patience=23
+Epoch 90: G=3.0565, D=1.5776, KL=9.5507, LR=0.000050, Patience=7
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=107.8127, D=1.4761, KL=22.2813, LR=0.000100, Patience=0
-Epoch 10: G=40.3784, D=1.2054, KL=15.6773, LR=0.000100, Patience=0
-Epoch 20: G=28.7623, D=1.3416, KL=23.0521, LR=0.000100, Patience=0
-Epoch 30: G=27.4998, D=1.4935, KL=22.6291, LR=0.000100, Patience=0
-Epoch 40: G=27.1024, D=1.4845, KL=19.8392, LR=0.000100, Patience=0
-Epoch 50: G=26.8955, D=1.4261, KL=17.1782, LR=0.000100, Patience=0
-Epoch 60: G=26.7708, D=1.4020, KL=15.0083, LR=0.000100, Patience=0
-Epoch 70: G=26.7331, D=1.3769, KL=13.2711, LR=0.000100, Patience=0
-Epoch 80: G=26.7384, D=1.3629, KL=11.8180, LR=0.000100, Patience=2
-Epoch 90: G=26.7112, D=1.3445, KL=10.5932, LR=0.000100, Patience=0
+Epoch 0: G=89.9697, D=1.4759, KL=22.2747, LR=0.000100, Patience=0
+Epoch 10: G=20.0879, D=1.2002, KL=15.5363, LR=0.000100, Patience=0
+Epoch 20: G=5.2176, D=1.6668, KL=29.6242, LR=0.000100, Patience=0
+Epoch 30: G=3.2618, D=2.5061, KL=37.3667, LR=0.000100, Patience=0
+Epoch 40: G=3.2783, D=1.9803, KL=29.7448, LR=0.000100, Patience=4
+Epoch 50: G=3.1631, D=2.0748, KL=22.9294, LR=0.000100, Patience=14
+Epoch 60: G=3.2663, D=1.7706, KL=18.2584, LR=0.000050, Patience=24
+Early stopping at epoch 66
 Generating for Class 0 (Model: SGAN)
 
 
@@ -866,27 +857,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.7600
-    - KNN : 0.6625
-    - SVC : 0.6150
+    - MDM : 0.6525
+    - KNN : 0.6675
+    - SVC : 0.7625
 
   - classifier performance on synthetic data 
-    - MDM : 0.7225
-    - KNN : 0.5975
-    - SVC : 0.5675
+    - MDM : 0.5725
+    - KNN : 0.5000
+    - SVC : 0.7000
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2069 / 0.9429 (Ratio: 4.5570)
+  - Global Variance (Original / Synthetic): 0.2069 / 3.0832 (Ratio: 14.9012)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.7691
-    - Class 1: 4.3453
+    - Class 0: 12.1984
+    - Class 1: 17.5976
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.8723
-    - Synthetic: 5.6581
+    - Synthetic: 6.6486
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -897,18 +888,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.5400
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.4925
-    - KNN : 0.4800
-    - SVC : 0.5075
+    - MDM : 0.5175
+    - KNN : 0.5175
+    - SVC : 0.6025
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.6000
     - KNN : 0.4925
     - SVC : 0.5400
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.4925
-    - KNN : 0.4800
-    - SVC : 0.5075
+    - MDM : 0.5175
+    - KNN : 0.5175
+    - SVC : 0.6025
 Generating for Class 0 (Model: SGAN)
 
 
@@ -928,27 +919,27 @@ Total synthetic samples generated across all classes: 26000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.7750
-    - KNN : 0.6625
-    - SVC : 0.6300
+    - MDM : 0.8000
+    - KNN : 0.7775
+    - SVC : 0.7975
 
   - classifier performance on synthetic data 
-    - MDM : 0.7750
-    - KNN : 0.6425
-    - SVC : 0.6025
+    - MDM : 0.8000
+    - KNN : 0.7775
+    - SVC : 0.6825
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2069 / 0.2427 (Ratio: 1.1730)
+  - Global Variance (Original / Synthetic): 0.2069 / 0.1939 (Ratio: 0.9371)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1722
-    - Class 1: 1.1738
+    - Class 0: 0.9269
+    - Class 1: 0.9474
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.9561
-    - Synthetic: 2.5761
+    - Synthetic: 0.9395
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -959,18 +950,18 @@ Total synthetic samples generated across all classes: 26000
     - SVC : 0.4675
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.4850
-    - KNN : 0.5475
-    - SVC : 0.4725
+    - MDM : 0.4600
+    - KNN : 0.5100
+    - SVC : 0.4350
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.5400
     - KNN : 0.5250
     - SVC : 0.4675
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.4850
-    - KNN : 0.5475
-    - SVC : 0.4725
+    - MDM : 0.4600
+    - KNN : 0.5100
+    - SVC : 0.4350
 
 ======================================================================
 Processing LOSO Fold 6/12 (test_subject_6)
@@ -1017,28 +1008,24 @@ Dataloaders created: Train batches=40, Test batches=4.
   Training class-specific models for test_subject_6...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.3763, D=1.4860, KL=22.5715, LR=0.000100, Patience=0
-Epoch 10: G=40.3617, D=1.2331, KL=15.9341, LR=0.000100, Patience=0
-Epoch 20: G=28.6925, D=1.3321, KL=22.7910, LR=0.000100, Patience=0
-Epoch 30: G=27.4770, D=1.4790, KL=22.1305, LR=0.000100, Patience=0
-Epoch 40: G=27.0753, D=1.4541, KL=19.0624, LR=0.000100, Patience=0
-Epoch 50: G=26.8531, D=1.4351, KL=16.3813, LR=0.000100, Patience=0
-Epoch 60: G=26.7601, D=1.4083, KL=14.2753, LR=0.000100, Patience=0
-Epoch 70: G=26.7031, D=1.3842, KL=12.6102, LR=0.000100, Patience=3
-Epoch 80: G=26.6842, D=1.3728, KL=11.1775, LR=0.000100, Patience=5
-Epoch 90: G=26.6686, D=1.3542, KL=9.9681, LR=0.000100, Patience=6
+Epoch 0: G=90.5578, D=1.4859, KL=22.5646, LR=0.000100, Patience=0
+Epoch 10: G=20.0990, D=1.2285, KL=15.7869, LR=0.000100, Patience=0
+Epoch 20: G=5.2227, D=1.5660, KL=28.9120, LR=0.000100, Patience=0
+Epoch 30: G=3.1676, D=2.3768, KL=36.8513, LR=0.000100, Patience=0
+Epoch 40: G=3.0454, D=2.3613, KL=29.3336, LR=0.000100, Patience=5
+Epoch 50: G=3.1523, D=1.9279, KL=22.5004, LR=0.000100, Patience=15
+Epoch 60: G=3.1109, D=1.9694, KL=18.2087, LR=0.000050, Patience=25
+Early stopping at epoch 65
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=107.4395, D=1.4815, KL=22.4587, LR=0.000100, Patience=0
-Epoch 10: G=40.3692, D=1.2171, KL=15.9046, LR=0.000100, Patience=0
-Epoch 20: G=28.7127, D=1.3283, KL=23.0627, LR=0.000100, Patience=0
-Epoch 30: G=27.4949, D=1.4758, KL=22.0201, LR=0.000100, Patience=0
-Epoch 40: G=27.1001, D=1.4564, KL=19.2416, LR=0.000100, Patience=3
-Epoch 50: G=26.8597, D=1.4369, KL=16.5878, LR=0.000100, Patience=0
-Epoch 60: G=26.7412, D=1.4057, KL=14.3690, LR=0.000100, Patience=0
-Epoch 70: G=26.6996, D=1.3823, KL=12.6918, LR=0.000100, Patience=0
-Epoch 80: G=26.6951, D=1.3689, KL=11.2648, LR=0.000100, Patience=2
-Epoch 90: G=26.6778, D=1.3482, KL=10.0675, LR=0.000100, Patience=0
+Epoch 0: G=89.6113, D=1.4814, KL=22.4521, LR=0.000100, Patience=0
+Epoch 10: G=20.0906, D=1.2119, KL=15.7700, LR=0.000100, Patience=0
+Epoch 20: G=5.1579, D=1.6370, KL=29.6529, LR=0.000100, Patience=0
+Epoch 30: G=3.1769, D=2.5237, KL=37.0723, LR=0.000100, Patience=0
+Epoch 40: G=3.1926, D=2.0291, KL=29.3256, LR=0.000100, Patience=4
+Epoch 50: G=3.1990, D=1.8581, KL=22.6554, LR=0.000100, Patience=14
+Epoch 60: G=3.1916, D=1.8656, KL=18.0882, LR=0.000050, Patience=24
+Early stopping at epoch 66
 Generating for Class 0 (Model: SGAN)
 
 
@@ -1058,27 +1045,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.6300
+    - MDM : 0.6250
     - KNN : 0.6075
-    - SVC : 0.4775
+    - SVC : 0.6025
 
   - classifier performance on synthetic data 
     - MDM : 0.6150
-    - KNN : 0.5150
-    - SVC : 0.4450
+    - KNN : 0.4925
+    - SVC : 0.5975
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2081 / 0.9204 (Ratio: 4.4230)
+  - Global Variance (Original / Synthetic): 0.2081 / 3.6646 (Ratio: 17.6104)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.5362
-    - Class 1: 4.3102
+    - Class 0: 17.3897
+    - Class 1: 17.8303
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.8619
-    - Synthetic: 5.5610
+    - Synthetic: 7.4347
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -1089,18 +1076,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.5600
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5200
-    - KNN : 0.4525
-    - SVC : 0.5100
+    - MDM : 0.5075
+    - KNN : 0.4900
+    - SVC : 0.5300
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.5375
     - KNN : 0.5000
     - SVC : 0.5600
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5200
-    - KNN : 0.4525
-    - SVC : 0.5100
+    - MDM : 0.5075
+    - KNN : 0.4900
+    - SVC : 0.5300
 Generating for Class 0 (Model: SGAN)
 
 
@@ -1120,27 +1107,27 @@ Total synthetic samples generated across all classes: 26000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.6550
-    - KNN : 0.6100
-    - SVC : 0.4700
+    - MDM : 0.6200
+    - KNN : 0.5950
+    - SVC : 0.6475
 
   - classifier performance on synthetic data 
-    - MDM : 0.6550
-    - KNN : 0.6225
-    - SVC : 0.4500
+    - MDM : 0.6175
+    - KNN : 0.5875
+    - SVC : 0.5625
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2081 / 0.2448 (Ratio: 1.1766)
+  - Global Variance (Original / Synthetic): 0.2081 / 0.1975 (Ratio: 0.9489)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1797
-    - Class 1: 1.1735
+    - Class 0: 0.9624
+    - Class 1: 0.9354
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.7718
-    - Synthetic: 2.5198
+    - Synthetic: 0.9367
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -1151,18 +1138,18 @@ Total synthetic samples generated across all classes: 26000
     - SVC : 0.5175
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5100
-    - KNN : 0.5425
-    - SVC : 0.5000
+    - MDM : 0.3400
+    - KNN : 0.4700
+    - SVC : 0.3850
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.5075
     - KNN : 0.5450
     - SVC : 0.5175
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5100
-    - KNN : 0.5425
-    - SVC : 0.5000
+    - MDM : 0.3400
+    - KNN : 0.4700
+    - SVC : 0.3850
 
 ======================================================================
 Processing LOSO Fold 7/12 (test_subject_7)
@@ -1209,28 +1196,26 @@ Dataloaders created: Train batches=40, Test batches=4.
   Training class-specific models for test_subject_7...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.4232, D=1.4779, KL=22.2917, LR=0.000100, Patience=0
-Epoch 10: G=40.4758, D=1.2189, KL=15.6814, LR=0.000100, Patience=0
-Epoch 20: G=28.7312, D=1.3581, KL=22.8685, LR=0.000100, Patience=0
-Epoch 30: G=27.5135, D=1.4653, KL=22.5096, LR=0.000100, Patience=0
-Epoch 40: G=27.0821, D=1.4650, KL=19.4394, LR=0.000100, Patience=0
-Epoch 50: G=26.8672, D=1.4331, KL=16.7854, LR=0.000100, Patience=0
-Epoch 60: G=26.7841, D=1.4053, KL=14.7044, LR=0.000100, Patience=0
-Epoch 70: G=26.7290, D=1.3828, KL=13.0186, LR=0.000100, Patience=3
-Epoch 80: G=26.7045, D=1.3662, KL=11.5777, LR=0.000100, Patience=0
-Epoch 90: G=26.6945, D=1.3487, KL=10.3611, LR=0.000100, Patience=0
+Epoch 0: G=90.5864, D=1.4777, KL=22.2850, LR=0.000100, Patience=0
+Epoch 10: G=20.2111, D=1.2143, KL=15.5334, LR=0.000100, Patience=0
+Epoch 20: G=5.2784, D=1.5594, KL=28.9870, LR=0.000100, Patience=0
+Epoch 30: G=3.2266, D=2.3184, KL=37.2368, LR=0.000100, Patience=0
+Epoch 40: G=3.1047, D=2.3416, KL=29.9897, LR=0.000100, Patience=0
+Epoch 50: G=3.1409, D=2.0053, KL=22.7245, LR=0.000100, Patience=3
+Epoch 60: G=3.1604, D=1.8134, KL=17.4545, LR=0.000100, Patience=8
+Epoch 70: G=3.0185, D=1.8783, KL=13.7247, LR=0.000100, Patience=0
+Epoch 80: G=3.0238, D=1.6938, KL=10.7399, LR=0.000100, Patience=10
+Epoch 90: G=3.0128, D=1.5971, KL=8.6134, LR=0.000100, Patience=3
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=107.6452, D=1.4749, KL=22.1687, LR=0.000100, Patience=0
-Epoch 10: G=40.4330, D=1.2049, KL=15.6522, LR=0.000100, Patience=0
-Epoch 20: G=28.7613, D=1.3340, KL=23.0015, LR=0.000100, Patience=0
-Epoch 30: G=27.4837, D=1.5009, KL=22.5004, LR=0.000100, Patience=0
-Epoch 40: G=27.0804, D=1.4996, KL=19.6421, LR=0.000100, Patience=0
-Epoch 50: G=26.8750, D=1.4341, KL=16.9321, LR=0.000100, Patience=0
-Epoch 60: G=26.7727, D=1.3997, KL=14.7106, LR=0.000100, Patience=0
-Epoch 70: G=26.7241, D=1.3787, KL=13.0072, LR=0.000100, Patience=0
-Epoch 80: G=26.7166, D=1.3641, KL=11.6057, LR=0.000100, Patience=2
-Epoch 90: G=26.7086, D=1.3464, KL=10.3848, LR=0.000100, Patience=5
+Epoch 0: G=89.8001, D=1.4747, KL=22.1622, LR=0.000100, Patience=0
+Epoch 10: G=20.1430, D=1.1997, KL=15.5123, LR=0.000100, Patience=0
+Epoch 20: G=5.2212, D=1.6588, KL=29.5106, LR=0.000100, Patience=0
+Epoch 30: G=3.2325, D=2.4967, KL=37.2651, LR=0.000100, Patience=0
+Epoch 40: G=3.2316, D=2.0249, KL=29.6982, LR=0.000100, Patience=4
+Epoch 50: G=3.2630, D=1.8072, KL=22.6293, LR=0.000100, Patience=14
+Epoch 60: G=3.2129, D=1.8265, KL=18.2374, LR=0.000050, Patience=24
+Early stopping at epoch 66
 Generating for Class 0 (Model: SGAN)
 
 
@@ -1250,27 +1235,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.6825
-    - KNN : 0.5900
-    - SVC : 0.5850
+    - MDM : 0.5975
+    - KNN : 0.5950
+    - SVC : 0.5775
 
   - classifier performance on synthetic data 
-    - MDM : 0.6775
-    - KNN : 0.5050
-    - SVC : 0.5650
+    - MDM : 0.5950
+    - KNN : 0.5000
+    - SVC : 0.4450
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2064 / 0.9218 (Ratio: 4.4659)
+  - Global Variance (Original / Synthetic): 0.2064 / 2.8616 (Ratio: 13.8632)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.6624
-    - Class 1: 4.2713
+    - Class 0: 9.8406
+    - Class 1: 17.8474
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.9107
-    - Synthetic: 5.5788
+    - Synthetic: 6.3174
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -1281,18 +1266,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.4050
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5050
-    - KNN : 0.4375
-    - SVC : 0.3800
+    - MDM : 0.5100
+    - KNN : 0.5800
+    - SVC : 0.4225
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.4100
     - KNN : 0.4925
     - SVC : 0.4050
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5050
-    - KNN : 0.4375
-    - SVC : 0.3800
+    - MDM : 0.5100
+    - KNN : 0.5800
+    - SVC : 0.4225
 Generating for Class 0 (Model: SGAN)
 
 
@@ -1312,27 +1297,27 @@ Total synthetic samples generated across all classes: 26000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.6800
-    - KNN : 0.5850
-    - SVC : 0.6225
+    - MDM : 0.6300
+    - KNN : 0.5700
+    - SVC : 0.6025
 
   - classifier performance on synthetic data 
-    - MDM : 0.6800
-    - KNN : 0.5900
-    - SVC : 0.6125
+    - MDM : 0.6075
+    - KNN : 0.5800
+    - SVC : 0.5300
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2064 / 0.2426 (Ratio: 1.1751)
+  - Global Variance (Original / Synthetic): 0.2064 / 0.1949 (Ratio: 0.9441)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1798
-    - Class 1: 1.1705
+    - Class 0: 0.9521
+    - Class 1: 0.9362
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.8439
-    - Synthetic: 2.5478
+    - Synthetic: 0.8955
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -1343,18 +1328,18 @@ Total synthetic samples generated across all classes: 26000
     - SVC : 0.5300
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5000
-    - KNN : 0.4900
-    - SVC : 0.3825
+    - MDM : 0.4075
+    - KNN : 0.4675
+    - SVC : 0.4725
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.5700
     - KNN : 0.5000
     - SVC : 0.5300
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5000
-    - KNN : 0.4900
-    - SVC : 0.3825
+    - MDM : 0.4075
+    - KNN : 0.4675
+    - SVC : 0.4725
 
 ======================================================================
 Processing LOSO Fold 8/12 (test_subject_8)
@@ -1401,28 +1386,28 @@ Dataloaders created: Train batches=39, Test batches=5.
   Training class-specific models for test_subject_8...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.6099, D=1.4815, KL=22.6113, LR=0.000100, Patience=0
-Epoch 10: G=42.0168, D=1.2340, KL=15.7156, LR=0.000100, Patience=0
-Epoch 20: G=29.1178, D=1.3145, KL=21.7478, LR=0.000100, Patience=0
-Epoch 30: G=27.6212, D=1.4654, KL=22.2530, LR=0.000100, Patience=0
-Epoch 40: G=27.1718, D=1.4899, KL=19.2106, LR=0.000100, Patience=1
-Epoch 50: G=26.9303, D=1.4414, KL=16.6970, LR=0.000100, Patience=0
-Epoch 60: G=26.8170, D=1.4223, KL=14.5818, LR=0.000100, Patience=0
-Epoch 70: G=26.7712, D=1.3916, KL=12.8508, LR=0.000100, Patience=2
-Epoch 80: G=26.7437, D=1.3780, KL=11.4292, LR=0.000100, Patience=2
-Epoch 90: G=26.7327, D=1.3549, KL=10.1599, LR=0.000100, Patience=4
+Epoch 0: G=90.8112, D=1.4814, KL=22.6047, LR=0.000100, Patience=0
+Epoch 10: G=21.9095, D=1.2304, KL=15.5617, LR=0.000100, Patience=0
+Epoch 20: G=5.9268, D=1.4216, KL=25.8500, LR=0.000100, Patience=0
+Epoch 30: G=3.4958, D=1.9149, KL=36.8552, LR=0.000100, Patience=0
+Epoch 40: G=3.2124, D=2.0104, KL=29.8602, LR=0.000100, Patience=4
+Epoch 50: G=3.2283, D=1.8852, KL=23.2046, LR=0.000100, Patience=2
+Epoch 60: G=3.0980, D=1.9610, KL=18.0396, LR=0.000100, Patience=7
+Epoch 70: G=3.1070, D=1.8838, KL=14.2237, LR=0.000100, Patience=17
+Epoch 80: G=3.0832, D=1.7517, KL=11.1847, LR=0.000100, Patience=3
+Epoch 90: G=2.9358, D=1.8778, KL=9.0177, LR=0.000100, Patience=0
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.4478, D=1.4675, KL=22.5214, LR=0.000100, Patience=0
-Epoch 10: G=41.7008, D=1.2334, KL=15.8058, LR=0.000100, Patience=0
-Epoch 20: G=29.1221, D=1.2986, KL=22.2483, LR=0.000100, Patience=0
-Epoch 30: G=27.6061, D=1.4976, KL=22.5023, LR=0.000100, Patience=0
-Epoch 40: G=27.1857, D=1.5030, KL=19.5469, LR=0.000100, Patience=1
-Epoch 50: G=26.9444, D=1.4329, KL=16.8491, LR=0.000100, Patience=0
-Epoch 60: G=26.8497, D=1.4173, KL=14.7205, LR=0.000100, Patience=1
-Epoch 70: G=26.7875, D=1.3882, KL=13.0047, LR=0.000100, Patience=1
-Epoch 80: G=26.7540, D=1.3753, KL=11.5652, LR=0.000100, Patience=1
-Epoch 90: G=26.7380, D=1.3526, KL=10.2374, LR=0.000100, Patience=9
+Epoch 0: G=90.6145, D=1.4675, KL=22.5150, LR=0.000100, Patience=0
+Epoch 10: G=21.5527, D=1.2289, KL=15.6580, LR=0.000100, Patience=0
+Epoch 20: G=5.8527, D=1.4224, KL=26.8428, LR=0.000100, Patience=0
+Epoch 30: G=3.5455, D=1.9895, KL=37.3497, LR=0.000100, Patience=0
+Epoch 40: G=3.1906, D=2.1608, KL=29.9546, LR=0.000100, Patience=2
+Epoch 50: G=3.1428, D=2.1006, KL=23.2751, LR=0.000100, Patience=4
+Epoch 60: G=3.2065, D=1.8439, KL=18.2185, LR=0.000100, Patience=8
+Epoch 70: G=3.1871, D=1.8049, KL=14.3619, LR=0.000100, Patience=2
+Epoch 80: G=3.0683, D=1.8132, KL=11.3189, LR=0.000100, Patience=6
+Epoch 90: G=3.0243, D=1.7717, KL=9.0988, LR=0.000100, Patience=0
 Generating for Class 0 (Model: SGAN)
 
 
@@ -1442,27 +1427,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.5417
-    - KNN : 0.5167
-    - SVC : 0.5783
+    - MDM : 0.5100
+    - KNN : 0.5100
+    - SVC : 0.5650
 
   - classifier performance on synthetic data 
-    - MDM : 0.5533
-    - KNN : 0.4767
-    - SVC : 0.5683
+    - MDM : 0.5267
+    - KNN : 0.5500
+    - SVC : 0.5583
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2085 / 0.9759 (Ratio: 4.6816)
+  - Global Variance (Original / Synthetic): 0.2085 / 2.3094 (Ratio: 11.0790)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.6779
-    - Class 1: 4.6853
+    - Class 0: 12.2902
+    - Class 1: 9.8769
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.7662
-    - Synthetic: 5.7388
+    - Synthetic: 5.3189
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -1473,18 +1458,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.4617
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5400
-    - KNN : 0.4850
-    - SVC : 0.5167
+    - MDM : 0.4967
+    - KNN : 0.5100
+    - SVC : 0.5633
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.4683
     - KNN : 0.5033
     - SVC : 0.4617
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5400
-    - KNN : 0.4850
-    - SVC : 0.5167
+    - MDM : 0.4967
+    - KNN : 0.5100
+    - SVC : 0.5633
 Generating for Class 0 (Model: SGAN)
 
 
@@ -1504,27 +1489,27 @@ Total synthetic samples generated across all classes: 25000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.5300
-    - KNN : 0.5183
-    - SVC : 0.5667
+    - MDM : 0.5467
+    - KNN : 0.5733
+    - SVC : 0.5967
 
   - classifier performance on synthetic data 
-    - MDM : 0.5300
-    - KNN : 0.5367
-    - SVC : 0.5433
+    - MDM : 0.5433
+    - KNN : 0.5667
+    - SVC : 0.5117
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2085 / 0.2432 (Ratio: 1.1666)
+  - Global Variance (Original / Synthetic): 0.2085 / 0.1784 (Ratio: 0.8559)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1688
-    - Class 1: 1.1643
+    - Class 0: 0.8647
+    - Class 1: 0.8471
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.9031
-    - Synthetic: 2.4917
+    - Synthetic: 0.6804
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -1535,18 +1520,18 @@ Total synthetic samples generated across all classes: 25000
     - SVC : 0.4950
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.4500
-    - KNN : 0.4950
-    - SVC : 0.4533
+    - MDM : 0.4433
+    - KNN : 0.5167
+    - SVC : 0.4850
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.4850
     - KNN : 0.5383
     - SVC : 0.4950
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.4500
-    - KNN : 0.4950
-    - SVC : 0.4533
+    - MDM : 0.4433
+    - KNN : 0.5167
+    - SVC : 0.4850
 
 ======================================================================
 Processing LOSO Fold 9/12 (test_subject_9)
@@ -1593,28 +1578,28 @@ Dataloaders created: Train batches=39, Test batches=5.
   Training class-specific models for test_subject_9...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=107.9699, D=1.4853, KL=22.4229, LR=0.000100, Patience=0
-Epoch 10: G=41.9340, D=1.2273, KL=15.5754, LR=0.000100, Patience=0
-Epoch 20: G=29.0694, D=1.3338, KL=21.8851, LR=0.000100, Patience=0
-Epoch 30: G=27.6189, D=1.4146, KL=22.4346, LR=0.000100, Patience=0
-Epoch 40: G=27.1503, D=1.4743, KL=19.3995, LR=0.000100, Patience=1
-Epoch 50: G=26.9227, D=1.4321, KL=16.9005, LR=0.000100, Patience=2
-Epoch 60: G=26.8019, D=1.4134, KL=14.7241, LR=0.000100, Patience=0
-Epoch 70: G=26.7540, D=1.3856, KL=12.9859, LR=0.000100, Patience=2
-Epoch 80: G=26.7224, D=1.3718, KL=11.5392, LR=0.000100, Patience=3
-Epoch 90: G=26.7200, D=1.3542, KL=10.2678, LR=0.000100, Patience=4
+Epoch 0: G=90.1341, D=1.4851, KL=22.4163, LR=0.000100, Patience=0
+Epoch 10: G=21.8083, D=1.2236, KL=15.4214, LR=0.000100, Patience=0
+Epoch 20: G=5.8662, D=1.4560, KL=26.0632, LR=0.000100, Patience=0
+Epoch 30: G=3.4445, D=1.9209, KL=37.1853, LR=0.000100, Patience=0
+Epoch 40: G=3.2904, D=1.8847, KL=29.8882, LR=0.000100, Patience=3
+Epoch 50: G=3.1719, D=1.9616, KL=23.4267, LR=0.000100, Patience=1
+Epoch 60: G=3.1388, D=1.8781, KL=18.0766, LR=0.000100, Patience=11
+Epoch 70: G=3.1286, D=1.8343, KL=14.2945, LR=0.000100, Patience=7
+Epoch 80: G=3.0752, D=1.7326, KL=11.3437, LR=0.000100, Patience=1
+Epoch 90: G=2.9688, D=1.7566, KL=9.0436, LR=0.000100, Patience=7
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.0106, D=1.4807, KL=22.3808, LR=0.000100, Patience=0
-Epoch 10: G=41.6259, D=1.2262, KL=15.7312, LR=0.000100, Patience=0
-Epoch 20: G=29.0838, D=1.3105, KL=22.4079, LR=0.000100, Patience=0
-Epoch 30: G=27.6063, D=1.4477, KL=22.8104, LR=0.000100, Patience=0
-Epoch 40: G=27.1956, D=1.4589, KL=19.7373, LR=0.000100, Patience=2
-Epoch 50: G=26.9286, D=1.4244, KL=17.0013, LR=0.000100, Patience=0
-Epoch 60: G=26.8420, D=1.4045, KL=14.8359, LR=0.000100, Patience=1
-Epoch 70: G=26.7835, D=1.3797, KL=13.1003, LR=0.000100, Patience=1
-Epoch 80: G=26.7500, D=1.3700, KL=11.6759, LR=0.000100, Patience=1
-Epoch 90: G=26.7335, D=1.3500, KL=10.3417, LR=0.000100, Patience=9
+Epoch 0: G=90.1596, D=1.4806, KL=22.3742, LR=0.000100, Patience=0
+Epoch 10: G=21.4735, D=1.2216, KL=15.5840, LR=0.000100, Patience=0
+Epoch 20: G=5.8004, D=1.4514, KL=27.1056, LR=0.000100, Patience=0
+Epoch 30: G=3.5296, D=1.8997, KL=37.7011, LR=0.000100, Patience=0
+Epoch 40: G=3.2140, D=1.9976, KL=30.0887, LR=0.000100, Patience=2
+Epoch 50: G=3.1686, D=2.0287, KL=23.3130, LR=0.000100, Patience=12
+Epoch 60: G=3.1825, D=1.8100, KL=18.2390, LR=0.000100, Patience=2
+Epoch 70: G=3.1557, D=1.7428, KL=14.2864, LR=0.000100, Patience=12
+Epoch 80: G=3.1265, D=1.6834, KL=11.5126, LR=0.000050, Patience=22
+Early stopping at epoch 88
 Generating for Class 0 (Model: SGAN)
 
 
@@ -1634,27 +1619,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.6533
-    - KNN : 0.6233
-    - SVC : 0.5667
+    - MDM : 0.6250
+    - KNN : 0.6267
+    - SVC : 0.6517
 
   - classifier performance on synthetic data 
-    - MDM : 0.6350
-    - KNN : 0.5650
-    - SVC : 0.5583
+    - MDM : 0.6300
+    - KNN : 0.5017
+    - SVC : 0.5767
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2046 / 0.9218 (Ratio: 4.5048)
+  - Global Variance (Original / Synthetic): 0.2046 / 2.7490 (Ratio: 13.4338)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.7715
-    - Class 1: 4.2404
+    - Class 0: 9.1606
+    - Class 1: 17.6709
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.7761
-    - Synthetic: 5.6105
+    - Synthetic: 5.9820
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -1665,18 +1650,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.3917
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.4867
-    - KNN : 0.3917
-    - SVC : 0.4317
+    - MDM : 0.4967
+    - KNN : 0.5017
+    - SVC : 0.3900
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.3600
     - KNN : 0.4717
     - SVC : 0.3917
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.4867
-    - KNN : 0.3917
-    - SVC : 0.4317
+    - MDM : 0.4967
+    - KNN : 0.5017
+    - SVC : 0.3900
 Generating for Class 0 (Model: SGAN)
 
 
@@ -1697,26 +1682,26 @@ Total synthetic samples generated across all classes: 25000
 
   - classifier performance on augmented data 
     - MDM : 0.6733
-    - KNN : 0.6283
-    - SVC : 0.5500
+    - KNN : 0.6533
+    - SVC : 0.6750
 
   - classifier performance on synthetic data 
-    - MDM : 0.6700
-    - KNN : 0.6317
-    - SVC : 0.5283
+    - MDM : 0.6717
+    - KNN : 0.6533
+    - SVC : 0.6200
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2046 / 0.2417 (Ratio: 1.1813)
+  - Global Variance (Original / Synthetic): 0.2046 / 0.1951 (Ratio: 0.9536)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1809
-    - Class 1: 1.1817
+    - Class 0: 0.9207
+    - Class 1: 0.9863
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.8984
-    - Synthetic: 2.5193
+    - Synthetic: 0.7721
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -1727,18 +1712,18 @@ Total synthetic samples generated across all classes: 25000
     - SVC : 0.5200
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.4050
-    - KNN : 0.4867
-    - SVC : 0.4100
+    - MDM : 0.3767
+    - KNN : 0.4967
+    - SVC : 0.3883
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.5267
     - KNN : 0.5400
     - SVC : 0.5200
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.4050
-    - KNN : 0.4867
-    - SVC : 0.4100
+    - MDM : 0.3767
+    - KNN : 0.4967
+    - SVC : 0.3883
 
 ======================================================================
 Processing LOSO Fold 10/12 (test_subject_10)
@@ -1785,28 +1770,28 @@ Dataloaders created: Train batches=39, Test batches=5.
   Training class-specific models for test_subject_10...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.4436, D=1.4731, KL=22.5958, LR=0.000100, Patience=0
-Epoch 10: G=42.0044, D=1.2402, KL=15.6376, LR=0.000100, Patience=0
-Epoch 20: G=29.0565, D=1.3238, KL=21.8266, LR=0.000100, Patience=0
-Epoch 30: G=27.5859, D=1.4323, KL=22.4108, LR=0.000100, Patience=0
-Epoch 40: G=27.1673, D=1.4688, KL=19.1927, LR=0.000100, Patience=1
-Epoch 50: G=26.9102, D=1.4299, KL=16.6586, LR=0.000100, Patience=2
-Epoch 60: G=26.7961, D=1.4179, KL=14.5618, LR=0.000100, Patience=0
-Epoch 70: G=26.7451, D=1.3920, KL=12.8726, LR=0.000100, Patience=1
-Epoch 80: G=26.7235, D=1.3728, KL=11.3988, LR=0.000100, Patience=2
-Epoch 90: G=26.7083, D=1.3546, KL=10.1304, LR=0.000100, Patience=6
+Epoch 0: G=90.6171, D=1.4729, KL=22.5892, LR=0.000100, Patience=0
+Epoch 10: G=21.8905, D=1.2365, KL=15.4823, LR=0.000100, Patience=0
+Epoch 20: G=5.8712, D=1.4105, KL=25.9837, LR=0.000100, Patience=0
+Epoch 30: G=3.4340, D=1.9250, KL=37.0735, LR=0.000100, Patience=0
+Epoch 40: G=3.1670, D=2.0465, KL=29.7645, LR=0.000100, Patience=2
+Epoch 50: G=3.0875, D=2.1057, KL=23.0135, LR=0.000100, Patience=12
+Epoch 60: G=2.9546, D=2.2650, KL=17.9259, LR=0.000100, Patience=0
+Epoch 70: G=3.0525, D=1.8647, KL=14.1516, LR=0.000100, Patience=10
+Epoch 80: G=3.0177, D=1.8676, KL=11.2178, LR=0.000100, Patience=20
+Early stopping at epoch 90
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.6818, D=1.4714, KL=22.4235, LR=0.000100, Patience=0
-Epoch 10: G=41.7138, D=1.2348, KL=15.7222, LR=0.000100, Patience=0
-Epoch 20: G=29.0767, D=1.3094, KL=22.0703, LR=0.000100, Patience=0
-Epoch 30: G=27.5827, D=1.4677, KL=22.4293, LR=0.000100, Patience=0
-Epoch 40: G=27.1548, D=1.5065, KL=19.4223, LR=0.000100, Patience=1
-Epoch 50: G=26.9305, D=1.4350, KL=16.7349, LR=0.000100, Patience=2
-Epoch 60: G=26.8348, D=1.4095, KL=14.6109, LR=0.000100, Patience=1
-Epoch 70: G=26.7767, D=1.3848, KL=12.9118, LR=0.000100, Patience=1
-Epoch 80: G=26.7437, D=1.3723, KL=11.4936, LR=0.000100, Patience=9
-Epoch 90: G=26.7265, D=1.3516, KL=10.1721, LR=0.000100, Patience=9
+Epoch 0: G=90.8603, D=1.4714, KL=22.4170, LR=0.000100, Patience=0
+Epoch 10: G=21.5761, D=1.2300, KL=15.5743, LR=0.000100, Patience=0
+Epoch 20: G=5.8344, D=1.4048, KL=26.5661, LR=0.000100, Patience=0
+Epoch 30: G=3.5309, D=1.8789, KL=37.1856, LR=0.000100, Patience=0
+Epoch 40: G=3.1406, D=2.1113, KL=29.7215, LR=0.000100, Patience=2
+Epoch 50: G=3.0618, D=2.2428, KL=23.0470, LR=0.000100, Patience=6
+Epoch 60: G=3.0788, D=2.1169, KL=18.1038, LR=0.000100, Patience=16
+Epoch 70: G=3.0980, D=1.8671, KL=14.1611, LR=0.000100, Patience=9
+Epoch 80: G=3.0312, D=1.8195, KL=11.2370, LR=0.000100, Patience=1
+Epoch 90: G=3.0505, D=1.6770, KL=9.0208, LR=0.000100, Patience=2
 Generating for Class 0 (Model: SGAN)
 
 
@@ -1826,27 +1811,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.6067
-    - KNN : 0.6000
-    - SVC : 0.5733
+    - MDM : 0.6250
+    - KNN : 0.6133
+    - SVC : 0.5817
 
   - classifier performance on synthetic data 
-    - MDM : 0.5950
-    - KNN : 0.4850
-    - SVC : 0.5500
+    - MDM : 0.6100
+    - KNN : 0.5000
+    - SVC : 0.5833
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2108 / 0.9962 (Ratio: 4.7252)
+  - Global Variance (Original / Synthetic): 0.2108 / 2.9826 (Ratio: 14.1475)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.6779
-    - Class 1: 4.7724
+    - Class 0: 17.2838
+    - Class 1: 11.0165
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.7963
-    - Synthetic: 5.6833
+    - Synthetic: 5.9221
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -1857,18 +1842,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.5100
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5300
-    - KNN : 0.5033
-    - SVC : 0.4883
+    - MDM : 0.4983
+    - KNN : 0.5167
+    - SVC : 0.4933
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.4483
     - KNN : 0.5000
     - SVC : 0.5100
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5300
-    - KNN : 0.5033
-    - SVC : 0.4883
+    - MDM : 0.4983
+    - KNN : 0.5167
+    - SVC : 0.4933
 Generating for Class 0 (Model: SGAN)
 
 
@@ -1888,27 +1873,27 @@ Total synthetic samples generated across all classes: 25000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.6333
-    - KNN : 0.5933
-    - SVC : 0.5733
+    - MDM : 0.6000
+    - KNN : 0.5950
+    - SVC : 0.6400
 
   - classifier performance on synthetic data 
-    - MDM : 0.6267
-    - KNN : 0.5800
-    - SVC : 0.5567
+    - MDM : 0.5883
+    - KNN : 0.5933
+    - SVC : 0.5850
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2108 / 0.2474 (Ratio: 1.1734)
+  - Global Variance (Original / Synthetic): 0.2108 / 0.1937 (Ratio: 0.9187)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1795
-    - Class 1: 1.1672
+    - Class 0: 0.9083
+    - Class 1: 0.9290
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.8929
-    - Synthetic: 2.4981
+    - Synthetic: 0.7165
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -1919,18 +1904,18 @@ Total synthetic samples generated across all classes: 25000
     - SVC : 0.5433
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.4317
-    - KNN : 0.4717
-    - SVC : 0.4933
+    - MDM : 0.4333
+    - KNN : 0.4850
+    - SVC : 0.5100
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.5333
     - KNN : 0.5333
     - SVC : 0.5433
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.4317
-    - KNN : 0.4717
-    - SVC : 0.4933
+    - MDM : 0.4333
+    - KNN : 0.4850
+    - SVC : 0.5100
 
 ======================================================================
 Processing LOSO Fold 11/12 (test_subject_11)
@@ -1977,28 +1962,25 @@ Dataloaders created: Train batches=39, Test batches=5.
   Training class-specific models for test_subject_11...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=107.5888, D=1.4889, KL=22.7486, LR=0.000100, Patience=0
-Epoch 10: G=42.0219, D=1.2405, KL=15.8872, LR=0.000100, Patience=0
-Epoch 20: G=29.0722, D=1.3259, KL=22.0024, LR=0.000100, Patience=0
-Epoch 30: G=27.5748, D=1.4767, KL=22.3542, LR=0.000100, Patience=0
-Epoch 40: G=27.2039, D=1.4500, KL=18.9772, LR=0.000100, Patience=2
-Epoch 50: G=26.9429, D=1.4360, KL=16.3417, LR=0.000100, Patience=2
-Epoch 60: G=26.8280, D=1.4146, KL=14.2834, LR=0.000100, Patience=0
-Epoch 70: G=26.7680, D=1.3945, KL=12.6133, LR=0.000100, Patience=1
-Epoch 80: G=26.7508, D=1.3744, KL=11.1352, LR=0.000100, Patience=2
-Epoch 90: G=26.7278, D=1.3568, KL=9.8671, LR=0.000100, Patience=2
+Epoch 0: G=89.7545, D=1.4889, KL=22.7417, LR=0.000100, Patience=0
+Epoch 10: G=21.9082, D=1.2361, KL=15.7317, LR=0.000100, Patience=0
+Epoch 20: G=5.8591, D=1.4906, KL=26.2097, LR=0.000100, Patience=0
+Epoch 30: G=3.4350, D=1.9573, KL=37.2230, LR=0.000100, Patience=0
+Epoch 40: G=3.3802, D=1.7045, KL=30.1017, LR=0.000100, Patience=3
+Epoch 50: G=3.2109, D=1.8574, KL=23.0115, LR=0.000100, Patience=8
+Epoch 60: G=3.1337, D=1.8934, KL=17.9196, LR=0.000100, Patience=18
+Epoch 70: G=3.2544, D=1.6570, KL=15.0702, LR=0.000050, Patience=28
+Early stopping at epoch 72
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.1357, D=1.4823, KL=22.6457, LR=0.000100, Patience=0
-Epoch 10: G=41.7327, D=1.2334, KL=16.0553, LR=0.000100, Patience=0
-Epoch 20: G=29.0615, D=1.3266, KL=22.6261, LR=0.000100, Patience=0
-Epoch 30: G=27.6029, D=1.4824, KL=22.5431, LR=0.000100, Patience=0
-Epoch 40: G=27.2104, D=1.4448, KL=19.2681, LR=0.000100, Patience=2
-Epoch 50: G=26.9767, D=1.4295, KL=16.5354, LR=0.000100, Patience=2
-Epoch 60: G=26.8616, D=1.4049, KL=14.4419, LR=0.000100, Patience=1
-Epoch 70: G=26.7943, D=1.3866, KL=12.7518, LR=0.000100, Patience=1
-Epoch 80: G=26.7655, D=1.3745, KL=11.3381, LR=0.000100, Patience=1
-Epoch 90: G=26.7372, D=1.3551, KL=10.0289, LR=0.000100, Patience=9
+Epoch 0: G=90.2993, D=1.4822, KL=22.6389, LR=0.000100, Patience=0
+Epoch 10: G=21.5934, D=1.2282, KL=15.9096, LR=0.000100, Patience=0
+Epoch 20: G=5.7552, D=1.5487, KL=27.3986, LR=0.000100, Patience=0
+Epoch 30: G=3.5160, D=1.9046, KL=37.6557, LR=0.000100, Patience=0
+Epoch 40: G=3.2004, D=1.9650, KL=29.9193, LR=0.000100, Patience=2
+Epoch 50: G=3.0935, D=2.1206, KL=23.1504, LR=0.000100, Patience=12
+Epoch 60: G=3.1882, D=1.8399, KL=18.1863, LR=0.000050, Patience=22
+Early stopping at epoch 68
 Generating for Class 0 (Model: SGAN)
 
 
@@ -2018,27 +2000,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.5083
+    - MDM : 0.5117
     - KNN : 0.5000
-    - SVC : 0.4817
+    - SVC : 0.4700
 
   - classifier performance on synthetic data 
-    - MDM : 0.5000
-    - KNN : 0.5083
-    - SVC : 0.4817
+    - MDM : 0.5183
+    - KNN : 0.4417
+    - SVC : 0.4967
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2083 / 0.9379 (Ratio: 4.5033)
+  - Global Variance (Original / Synthetic): 0.2083 / 3.9132 (Ratio: 18.7897)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.6714
-    - Class 1: 4.3367
+    - Class 0: 17.7758
+    - Class 1: 19.7942
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.7829
-    - Synthetic: 5.5628
+    - Synthetic: 7.2754
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -2049,18 +2031,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.4950
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5317
-    - KNN : 0.5300
-    - SVC : 0.5417
+    - MDM : 0.5183
+    - KNN : 0.5250
+    - SVC : 0.5333
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.4983
     - KNN : 0.5250
     - SVC : 0.4950
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5317
-    - KNN : 0.5300
-    - SVC : 0.5417
+    - MDM : 0.5183
+    - KNN : 0.5250
+    - SVC : 0.5333
 Generating for Class 0 (Model: SGAN)
 
 
@@ -2080,27 +2062,27 @@ Total synthetic samples generated across all classes: 25000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.5117
-    - KNN : 0.5100
-    - SVC : 0.5100
+    - MDM : 0.4950
+    - KNN : 0.5117
+    - SVC : 0.4817
 
   - classifier performance on synthetic data 
-    - MDM : 0.5150
-    - KNN : 0.5550
-    - SVC : 0.5100
+    - MDM : 0.4933
+    - KNN : 0.5117
+    - SVC : 0.4783
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2083 / 0.2448 (Ratio: 1.1754)
+  - Global Variance (Original / Synthetic): 0.2083 / 0.1953 (Ratio: 0.9380)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1735
-    - Class 1: 1.1773
+    - Class 0: 0.9461
+    - Class 1: 0.9299
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.8630
-    - Synthetic: 2.5034
+    - Synthetic: 0.9016
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -2111,18 +2093,18 @@ Total synthetic samples generated across all classes: 25000
     - SVC : 0.5167
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.4383
-    - KNN : 0.4933
-    - SVC : 0.4100
+    - MDM : 0.4417
+    - KNN : 0.5133
+    - SVC : 0.4250
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.4817
     - KNN : 0.5000
     - SVC : 0.5167
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.4383
-    - KNN : 0.4933
-    - SVC : 0.4100
+    - MDM : 0.4417
+    - KNN : 0.5133
+    - SVC : 0.4250
 
 ======================================================================
 Processing LOSO Fold 12/12 (test_subject_12)
@@ -2169,28 +2151,28 @@ Dataloaders created: Train batches=40, Test batches=4.
   Training class-specific models for test_subject_12...
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.7697, D=1.4829, KL=22.5231, LR=0.000100, Patience=0
-Epoch 10: G=40.6087, D=1.2264, KL=15.7668, LR=0.000100, Patience=0
-Epoch 20: G=28.7262, D=1.3563, KL=22.5681, LR=0.000100, Patience=0
-Epoch 30: G=27.4931, D=1.4627, KL=21.9698, LR=0.000100, Patience=0
-Epoch 40: G=27.1094, D=1.4556, KL=18.9382, LR=0.000100, Patience=0
-Epoch 50: G=26.8666, D=1.4334, KL=16.4771, LR=0.000100, Patience=0
-Epoch 60: G=26.7692, D=1.4100, KL=14.4507, LR=0.000100, Patience=2
-Epoch 70: G=26.7170, D=1.3866, KL=12.8157, LR=0.000100, Patience=3
-Epoch 80: G=26.7007, D=1.3673, KL=11.3976, LR=0.000100, Patience=7
-Epoch 90: G=26.6751, D=1.3511, KL=10.1876, LR=0.000100, Patience=0
+Epoch 0: G=90.9571, D=1.4828, KL=22.5162, LR=0.000100, Patience=0
+Epoch 10: G=20.3606, D=1.2215, KL=15.6150, LR=0.000100, Patience=0
+Epoch 20: G=5.2981, D=1.5370, KL=28.2787, LR=0.000100, Patience=0
+Epoch 30: G=3.2008, D=2.2913, KL=36.8425, LR=0.000100, Patience=0
+Epoch 40: G=3.1347, D=2.0980, KL=29.1703, LR=0.000100, Patience=5
+Epoch 50: G=3.1843, D=1.8894, KL=22.4459, LR=0.000100, Patience=3
+Epoch 60: G=3.0918, D=1.9149, KL=17.0739, LR=0.000100, Patience=8
+Epoch 70: G=3.0424, D=1.8205, KL=13.2951, LR=0.000100, Patience=18
+Epoch 80: G=2.9691, D=1.8499, KL=10.5120, LR=0.000100, Patience=2
+Epoch 90: G=2.9459, D=1.6594, KL=8.3324, LR=0.000100, Patience=2
 Using 1e-05 as epsilon
 Reference point set on device mps:0 with shape torch.Size([13, 13])
-Epoch 0: G=108.2823, D=1.4735, KL=22.4234, LR=0.000100, Patience=0
-Epoch 10: G=40.4892, D=1.2202, KL=15.8755, LR=0.000100, Patience=0
-Epoch 20: G=28.7659, D=1.3476, KL=23.0514, LR=0.000100, Patience=0
-Epoch 30: G=27.5034, D=1.4770, KL=22.3006, LR=0.000100, Patience=0
-Epoch 40: G=27.1057, D=1.4751, KL=19.3234, LR=0.000100, Patience=0
-Epoch 50: G=26.8845, D=1.4366, KL=16.6922, LR=0.000100, Patience=0
-Epoch 60: G=26.7926, D=1.4045, KL=14.6283, LR=0.000100, Patience=1
-Epoch 70: G=26.7372, D=1.3813, KL=12.8713, LR=0.000100, Patience=1
-Epoch 80: G=26.7037, D=1.3664, KL=11.4680, LR=0.000100, Patience=0
-Epoch 90: G=26.7090, D=1.3480, KL=10.2834, LR=0.000100, Patience=8
+Epoch 0: G=90.4679, D=1.4734, KL=22.4170, LR=0.000100, Patience=0
+Epoch 10: G=20.2141, D=1.2151, KL=15.7385, LR=0.000100, Patience=0
+Epoch 20: G=5.2338, D=1.6508, KL=29.4597, LR=0.000100, Patience=0
+Epoch 30: G=3.2111, D=2.5065, KL=37.1657, LR=0.000100, Patience=0
+Epoch 40: G=3.1563, D=2.2056, KL=29.5502, LR=0.000100, Patience=4
+Epoch 50: G=3.1649, D=2.0152, KL=22.6582, LR=0.000100, Patience=14
+Epoch 60: G=3.0973, D=2.0109, KL=17.2941, LR=0.000100, Patience=9
+Epoch 70: G=3.1174, D=1.8051, KL=13.5611, LR=0.000100, Patience=19
+Epoch 80: G=3.1594, D=1.6484, KL=11.6878, LR=0.000050, Patience=29
+Early stopping at epoch 81
 Generating for Class 0 (Model: SGAN)
 
 
@@ -2210,27 +2192,27 @@ Total synthetic samples generated across all classes: 10000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.5125
-    - KNN : 0.5225
-    - SVC : 0.5300
+    - MDM : 0.5050
+    - KNN : 0.5200
+    - SVC : 0.5375
 
   - classifier performance on synthetic data 
-    - MDM : 0.5050
-    - KNN : 0.5625
-    - SVC : 0.5200
+    - MDM : 0.5325
+    - KNN : 0.5000
+    - SVC : 0.5075
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2099 / 0.9434 (Ratio: 4.4938)
+  - Global Variance (Original / Synthetic): 0.2099 / 2.8157 (Ratio: 13.4130)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 4.6463
-    - Class 1: 4.3424
+    - Class 0: 7.3104
+    - Class 1: 19.4690
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.8166
-    - Synthetic: 5.5748
+    - Synthetic: 6.1937
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -2241,18 +2223,18 @@ Total synthetic samples generated across all classes: 10000
     - SVC : 0.4350
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.4650
-    - KNN : 0.4575
-    - SVC : 0.4550
+    - MDM : 0.5025
+    - KNN : 0.4750
+    - SVC : 0.4750
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.3900
     - KNN : 0.4725
     - SVC : 0.4350
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.4650
-    - KNN : 0.4575
-    - SVC : 0.4550
+    - MDM : 0.5025
+    - KNN : 0.4750
+    - SVC : 0.4750
 Generating for Class 0 (Model: SGAN)
 
 
@@ -2272,27 +2254,27 @@ Total synthetic samples generated across all classes: 26000
 --- Classifier Performance AUGMENTED ---
 
   - classifier performance on augmented data 
-    - MDM : 0.5325
-    - KNN : 0.5225
-    - SVC : 0.5325
+    - MDM : 0.5475
+    - KNN : 0.5500
+    - SVC : 0.5375
 
   - classifier performance on synthetic data 
-    - MDM : 0.5425
-    - KNN : 0.5550
-    - SVC : 0.5200
+    - MDM : 0.5325
+    - KNN : 0.5500
+    - SVC : 0.5300
 
 
 --- Running Quality and Integrity Analysis ---
 
   --- Analysis Results ---
   - SPD Properties Check: Non-Symmetric=0, Non-Positive-Definite=0
-  - Global Variance (Original / Synthetic): 0.2099 / 0.2461 (Ratio: 1.1725)
+  - Global Variance (Original / Synthetic): 0.2099 / 0.2104 (Ratio: 1.0025)
   - Per-Class Variance Ratio (Synthetic/Original):
-    - Class 0: 1.1734
-    - Class 1: 1.1717
+    - Class 0: 0.9953
+    - Class 1: 1.0096
   - Geometric Diversity (Mean Intra-Class Distance):
     - Original: 1.8195
-    - Synthetic: 2.4681
+    - Synthetic: 0.7485
 
 
 --- Running Scrambled Label Sanity Check ---
@@ -2303,31 +2285,27 @@ Total synthetic samples generated across all classes: 26000
     - SVC : 0.4050
 
   - classifier performance on synthetic scrambled data 
-    - MDM : 0.5125
-    - KNN : 0.4850
-    - SVC : 0.5175
+    - MDM : 0.4725
+    - KNN : 0.5275
+    - SVC : 0.5150
 Scrambled Label Test Results (should be near chance level):
   - Real Data with Scrambled Labels:
     - MDM : 0.4875
     - KNN : 0.4900
     - SVC : 0.4050
   - Synthetic Data with Scrambled Labels:
-    - MDM : 0.5125
-    - KNN : 0.4850
-    - SVC : 0.5175
-/opt/anaconda3/envs/rgpenv/lib/python3.11/site-packages/scipy/stats/_wilcoxon.py:181: RuntimeWarning: invalid value encountered in scalar divide
-  z = (r_plus - mn) / se
+    - MDM : 0.4725
+    - KNN : 0.5275
+    - SVC : 0.5150
 
 Summary results saved to ./results/sgan_faller_repro/results_data/sgan_faller_repro_loso_summary.csv
          Generator         Classifier           Baseline          Augmented Improvement (augmented)  p-value (vs. Aug)     Synthetic-Only Improvement (synthetic)  p-value (vs. Synth)
-             prior                MDM    0.7160 ± 0.1524    0.7058 ± 0.1510                 -0.0101             0.0264             0.6932                  -0.0228              0.0034
-             prior                KNN    0.6681 ± 0.1383    0.6681 ± 0.1383                 +0.0000             1.0000             0.5238                  -0.1444              0.0034
-             prior                SVC    0.7251 ± 0.1492    0.6433 ± 0.1372                 -0.0818             0.0005             0.6132                  -0.1119              0.0005
-         posterior                MDM    0.7160 ± 0.1524    0.7174 ± 0.1523                 +0.0014             0.3252             0.7178                  +0.0019              0.3281
-         posterior                KNN    0.6681 ± 0.1383    0.6690 ± 0.1378                 +0.0008             0.6094             0.6424                  -0.0258              0.3496
-         posterior                SVC    0.7251 ± 0.1492    0.6446 ± 0.1348                 -0.0806             0.0010             0.6172                  -0.1080              0.0010
-/opt/anaconda3/envs/rgpenv/lib/python3.11/site-packages/scipy/stats/_wilcoxon.py:181: RuntimeWarning: invalid value encountered in scalar divide
-  z = (r_plus - mn) / se
+             prior                MDM    0.7160 ± 0.1524    0.6781 ± 0.1485                 -0.0379             0.0010             0.6656                  -0.0503              0.0024
+             prior                KNN    0.6681 ± 0.1383    0.6706 ± 0.1399                 +0.0025             0.1641             0.5028                  -0.1653              0.0015
+             prior                SVC    0.7251 ± 0.1492    0.6876 ± 0.1553                 -0.0376             0.0024             0.6533                  -0.0718              0.0005
+         posterior                MDM    0.7160 ± 0.1524    0.7000 ± 0.1475                 -0.0160             0.1465             0.6918                  -0.0242              0.0674
+         posterior                KNN    0.6681 ± 0.1383    0.6861 ± 0.1381                 +0.0180             0.2036             0.6852                  +0.0171              0.2036
+         posterior                SVC    0.7251 ± 0.1492    0.7199 ± 0.1598                 -0.0053             0.7485             0.6512                  -0.0739              0.0005
 Readable summary saved to ./results/sgan_faller_repro/results_data/sgan_faller_repro_loso_summary.txt
 Detailed results saved to ./results/sgan_faller_repro/results_data/sgan_faller_repro_loso_details.json
 
