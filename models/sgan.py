@@ -335,9 +335,11 @@ class SGAN(BaseVAE):
         return distances
 
     # adding reconstruction term; forgotten before
-    def loss_function(self, d_logit_fake, mu, logvar, beta, recon_x, x, recon_weight=1.0):
+    def loss_function(self, d_logit_fake, d_logit_fake_prior, mu, logvar, beta, recon_x, x, recon_weight=1.0):
         kl_loss = -0.5 * torch.mean(torch.sum(1 + logvar - mu.pow(2) - logvar.exp(), dim=1))
-        g_adv_loss = F.binary_cross_entropy_with_logits(d_logit_fake, torch.ones_like(d_logit_fake))
+        g_adv_recon = F.binary_cross_entropy_with_logits(d_logit_fake, torch.ones_like(d_logit_fake))
+        g_adv_prior = F.binary_cross_entropy_with_logits(d_logit_fake_prior, torch.ones_like(d_logit_fake_prior))
+        g_adv_loss = 0.5 * (g_adv_recon + g_adv_prior)
         recon_loss = torch.mean(self.distance_riemann_pytorch(recon_x, x) ** 2)
         total_loss = g_adv_loss + beta * kl_loss + recon_weight * recon_loss
         return total_loss, g_adv_loss, kl_loss, recon_loss
@@ -375,9 +377,13 @@ class SGAN(BaseVAE):
 
                 recon_x, z, mu, logvar, h_enc, h_dec = self(data)
 
+                z_prior = torch.randn(data.size(0), self.latent_dim, device=device)
+                _, h_dec_prior = self.decode(z_prior)
+
                 d_logit_fake = self.discriminator(h_dec)
+                d_logit_fake_prior = self.discriminator(h_dec_prior)
                 # ties decoder output scale to real data; loss had none before, so generator scale was unconstrained
-                g_loss, g_adv, kl, recon = self.loss_function(d_logit_fake, mu, logvar, beta, recon_x, data)
+                g_loss, g_adv, kl, recon = self.loss_function(d_logit_fake, d_logit_fake_prior, mu, logvar, beta, recon_x, data)
 
                 opt_G.zero_grad()
                 g_loss.backward()
@@ -386,8 +392,10 @@ class SGAN(BaseVAE):
 
                 d_logit_real = self.discriminator(h_enc.detach())
                 d_logit_fake_det = self.discriminator(h_dec.detach())
+                d_logit_fake_prior_det = self.discriminator(h_dec_prior.detach())
                 d_loss = (F.binary_cross_entropy_with_logits(d_logit_real, torch.ones_like(d_logit_real))
-                        + F.binary_cross_entropy_with_logits(d_logit_fake_det, torch.zeros_like(d_logit_fake_det)))
+                        + 0.5 * (F.binary_cross_entropy_with_logits(d_logit_fake_det, torch.zeros_like(d_logit_fake_det))
+                        + F.binary_cross_entropy_with_logits(d_logit_fake_prior_det, torch.zeros_like(d_logit_fake_prior_det))))
 
                 opt_D.zero_grad()
                 d_loss.backward()
