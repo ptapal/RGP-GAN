@@ -26,7 +26,7 @@ def get_device(device_name):
     """Get device (CPU or GPU)"""
     if device_name.lower() == 'cuda' and torch.cuda.is_available():
         return torch.device('cuda')
-    elif torch.backends.mps.is_available():
+    elif device_name.lower() == 'mps' and torch.backends.mps.is_available():
         return torch.device('mps')
     else:
         return torch.device('cpu')
