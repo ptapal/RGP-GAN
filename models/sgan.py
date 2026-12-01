@@ -384,7 +384,7 @@ class SGAN(BaseVAE):
 
                 recon_x, z, mu, logvar, h_enc, h_dec = self(data)
 
-                z_prior = torch.randn(data.size(0), self.latent_dim, device=device)
+                z_prior = 2.0 * torch.randn(data.size(0), self.latent_dim, device=device)  # match generation scale (diversity_scale 2.2) so decoder sees large codes during training
                 _, h_dec_prior = self.decode(z_prior)
 
                 d_logit_fake = self.discriminator(h_dec)
