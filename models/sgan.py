@@ -50,7 +50,7 @@ class Discriminator(nn.Module):
         super().__init__()
         hd = D_HIDDEN_DIM
         self.net = nn.Sequential(
-            nn.LayerNorm(input_dim),
+            #nn.LayerNorm(input_dim), # rescales every input vector, so discriminator cannot see a sample's overall scale or offset
             nn.Linear(input_dim, hd), nn.ELU(),
             nn.Linear(hd, hd // 2),   nn.ELU(),
             nn.Linear(hd // 2, 1),
@@ -348,7 +348,7 @@ class SGAN(BaseVAE):
         identity = torch.eye(cov_z.shape[0], device=z.device)
         moment_loss = torch.sum(z_mean ** 2) + torch.sum((cov_z - identity) ** 2)
 
-        total_loss = g_adv_loss + beta * kl_loss + recon_weight * recon_loss + gamma * moment_loss
+        total_loss = g_adv_loss + beta * kl_loss + recon_weight * recon_loss # + gamma * moment_loss, a little change but not significant
         return total_loss, g_adv_loss, kl_loss, recon_loss, gamma * moment_loss
     
     
