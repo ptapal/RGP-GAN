@@ -38,7 +38,7 @@ model:
   model_type: sgan
   n_channels: 13 # 62
   seed: 11
-name: sgan_faller_repro
+name: sgan_faller_calibrated
 
 training:
   batch_size: 128
