@@ -59,15 +59,59 @@ def calibrate_to_real(X_syn, X_class, X_all):
     ref = mean_riemann(X_all)
     S = tangent_space((X + X.transpose(0, 2, 1)) / 2, ref)
     R = tangent_space(X_class, ref)
-    S = (S - S.mean(0)) @ power(np.cov(S.T), -0.5) @ power(np.cov(R.T), 0.5) + R.mean(0)
+    alpha = 0.75  # 0 is no calibration, 1 is a full match to real mean and covariance
+    S_cal = (S - S.mean(0)) @ power(np.cov(S.T), -0.5) @ power(np.cov(R.T), 0.5) + R.mean(0)
+    S = (1 - alpha) * S + alpha * S_cal
     return torch.tensor(untangent_space(S, ref), dtype=X_syn.dtype, device=X_syn.device)
 
+def virtual_subject_calibration(X_syn, X_class, subj_class, X_all, seed):
+    """
+    Give each synthetic sample the tangent-space mean and covariance of a virtual subject:
+    a random mix (lam ~ U(0, 1)) of two real training subjects of the same class.
+    """
+    from pyriemann.utils.mean import mean_riemann
+    from pyriemann.utils.tangentspace import tangent_space, untangent_space
+    from sklearn.covariance import LedoitWolf
 
+    def power(K, p):
+        e, U = np.linalg.eigh(K)
+        return U @ np.diag(np.maximum(e, e.max() * 1e-6) ** p) @ U.T
+
+    rng = np.random.default_rng(seed)
+
+    # synthetic and real class samples in the tangent space at the Riemannian mean of all training data
+    X = X_syn.cpu().numpy().astype(np.float64)
+    ref = mean_riemann(X_all)
+    S = tangent_space((X + X.transpose(0, 2, 1)) / 2, ref)
+    R = tangent_space(X_class, ref)
+
+    # whiten synthetic samples
+    W = (S - S.mean(0)) @ power(np.cov(S.T), -0.5)
+
+    # recolour the whitened samples with each real subject's mean and covariance
+    subjects = np.unique(subj_class)
+    Y = []
+    for k in subjects:
+        R_k = R[subj_class == k]
+        cov_k = LedoitWolf().fit(R_k).covariance_
+        Y.append(W @ power(cov_k, 0.5) + R_k.mean(0))
+    Y = np.stack(Y)
+
+    # each sample: random mix of two subjects
+    n = len(W)
+    idx = np.arange(n)
+    a = rng.integers(len(subjects), size=n)
+    b = rng.integers(len(subjects), size=n)
+    lam = rng.uniform(0, 1, n)[:, None]
+    S = lam * Y[a, idx] + (1 - lam) * Y[b, idx]
+
+    return torch.tensor(untangent_space(S, ref), dtype=X_syn.dtype, device=X_syn.device)
 
 def generate_with_class_specific_models(models_dict: dict, device: torch.device, generator_type: str,
-                                        n_samples_to_generate: int, config, seed: int = 11, 
+                                        n_samples_to_generate: int, config, seed: int = 11,
                                         X_train_real: Optional[np.ndarray] = None,
-                                        y_train_real: Optional[np.ndarray] = None
+                                        y_train_real: Optional[np.ndarray] = None,
+                                        subjects_train_real: Optional[np.ndarray] = None
                                         ):
     """
     Generate synthetic data using class-specific RVAE models. 
@@ -92,8 +136,9 @@ def generate_with_class_specific_models(models_dict: dict, device: torch.device,
                 n_samples_to_generate, 
                 diversity_scale=diversity_scale_from_config
             )
-            if model_instance.__class__.__name__ in ('SGAN', 'RVAE') and X_train_real is not None:
-                current_samples_for_class = calibrate_to_real(current_samples_for_class, X_train_real[y_train_real == class_idx], X_train_real)
+            if model_instance.__class__.__name__ in ('SGAN', 'RVAE') and X_train_real is not None and subjects_train_real is not None:
+                m = (y_train_real == class_idx)
+                current_samples_for_class = virtual_subject_calibration(current_samples_for_class, X_train_real[m], subjects_train_real[m], X_train_real, seed + int(class_idx))
         elif generator_type.lower() == 'posterior':
             if X_train_real is None or y_train_real is None:
                 print(f"Error: X_train_real and y_train_real are required for posterior generator (Class {class_idx})")

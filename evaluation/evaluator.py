@@ -489,7 +489,7 @@ class LeaveOneSubjectOutEvaluator(BaseEvaluator):
             models_dict = self._train_class_specific_models(X_train, y_train, data['subjects_train'], model_class, device, fold_id)
             
             for gen_type in self.config.generator.generator_types:
-                synth_data, synth_labels = generate_with_class_specific_models(models_dict, device, gen_type, self._get_n_samples(gen_type), self.config, self.seed, X_train, y_train)
+                synth_data, synth_labels = generate_with_class_specific_models(models_dict, device, gen_type, self._get_n_samples(gen_type), self.config, self.seed, X_train, y_train, data['subjects_train'])
 
                 synth_data = synth_data.cpu().numpy()
                 synth_labels = synth_labels.cpu().numpy()

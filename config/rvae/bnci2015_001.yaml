@@ -38,7 +38,7 @@ model:
   model_type: rvae
   n_channels: 13 # 62
   seed: 11
-name: rvae_faller_calibrated
+name: rvae_faller_virtualsubj
 
 training:
   batch_size: 128
