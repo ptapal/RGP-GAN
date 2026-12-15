@@ -1,0 +1,1716 @@
+{
+    "experiment_info": {
+        "type": "loso",
+        "dataset": "BNCI2015_001"
+    },
+    "baseline_results": {
+        "fold_scores": {
+            "mdm": [
+                0.9475,
+                0.9425,
+                0.8300000000000001,
+                0.895,
+                0.775,
+                0.6425000000000001,
+                0.68,
+                0.5316666666666667,
+                0.6716666666666666,
+                0.6316666666666666,
+                0.5066666666666666,
+                0.5375000000000001
+            ],
+            "knn": [
+                0.91,
+                0.885,
+                0.815,
+                0.785,
+                0.6625,
+                0.6074999999999999,
+                0.5900000000000001,
+                0.5166666666666666,
+                0.6233333333333333,
+                0.6,
+                0.5,
+                0.5225
+            ],
+            "svc": [
+                0.985,
+                0.9450000000000001,
+                0.835,
+                0.8575,
+                0.7949999999999999,
+                0.675,
+                0.6625,
+                0.595,
+                0.6766666666666667,
+                0.6266666666666667,
+                0.5083333333333333,
+                0.54
+            ]
+        },
+        "average_metrics": {
+            "mdm": 0.7159722222222222,
+            "knn": 0.6681249999999999,
+            "svc": 0.725138888888889
+        },
+        "std_metrics": {
+            "mdm": 0.1524384489224308,
+            "knn": 0.13833547730935622,
+            "svc": 0.14917474890167082
+        }
+    },
+    "per_generator_results": {
+        "prior": {
+            "fold_scores": {
+                "aug": {
+                    "mdm": [
+                        0.9475,
+                        0.9425,
+                        0.8375,
+                        0.89,
+                        0.78,
+                        0.645,
+                        0.6825000000000001,
+                        0.535,
+                        0.675,
+                        0.6283333333333334,
+                        0.5083333333333333,
+                        0.5375000000000001
+                    ],
+                    "knn": [
+                        0.8775,
+                        0.9275,
+                        0.78,
+                        0.7775,
+                        0.725,
+                        0.56,
+                        0.635,
+                        0.535,
+                        0.6166666666666667,
+                        0.6083333333333334,
+                        0.49,
+                        0.49750000000000005
+                    ],
+                    "svc": [
+                        0.9824999999999999,
+                        0.95,
+                        0.8525,
+                        0.855,
+                        0.8200000000000001,
+                        0.675,
+                        0.6475,
+                        0.5866666666666667,
+                        0.6933333333333334,
+                        0.635,
+                        0.485,
+                        0.5375000000000001
+                    ]
+                },
+                "synthetic": {
+                    "mdm": [
+                        0.9475,
+                        0.9425,
+                        0.8375,
+                        0.8875,
+                        0.7825,
+                        0.6425000000000001,
+                        0.6775,
+                        0.5333333333333333,
+                        0.675,
+                        0.63,
+                        0.5116666666666666,
+                        0.5325
+                    ],
+                    "knn": [
+                        0.88,
+                        0.925,
+                        0.7775000000000001,
+                        0.78,
+                        0.725,
+                        0.5725,
+                        0.6325000000000001,
+                        0.525,
+                        0.6083333333333334,
+                        0.6000000000000001,
+                        0.49333333333333335,
+                        0.47
+                    ],
+                    "svc": [
+                        0.9724999999999999,
+                        0.9475,
+                        0.86,
+                        0.8525,
+                        0.8200000000000001,
+                        0.685,
+                        0.64,
+                        0.5800000000000001,
+                        0.6916666666666667,
+                        0.6433333333333333,
+                        0.48333333333333334,
+                        0.5449999999999999
+                    ]
+                }
+            },
+            "quality_and_integrity_analysis": {
+                "test_subject_1": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20709773992658553,
+                            "synthetic": 0.21509496867656708,
+                            "ratio": 1.0386157219910583
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20646539888915508,
+                                "synthetic": 0.22031812369823456,
+                                "ratio": 1.06709465549003
+                            },
+                            "1": {
+                                "original": 0.20773008094218726,
+                                "synthetic": 0.20987184345722198,
+                                "ratio": 1.0103103147378583
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 1.782335752170287,
+                            "median_ratio": 1.4955613412129136
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.881811372917699,
+                            "std": 0.31420747170849167
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.6238946914672852,
+                            "std": 0.7640062570571899
+                        }
+                    }
+                },
+                "test_subject_2": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20516662121390575,
+                            "synthetic": 0.21182754635810852,
+                            "ratio": 1.032465929910003
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.205124266743556,
+                                "synthetic": 0.21694236993789673,
+                                "ratio": 1.0576143592465128
+                            },
+                            "1": {
+                                "original": 0.2052089756627916,
+                                "synthetic": 0.2067127227783203,
+                                "ratio": 1.0073278817881717
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 1.6609278120279423,
+                            "median_ratio": 1.383173879214922
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.8781625231112329,
+                            "std": 0.3116746298029442
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.611905813217163,
+                            "std": 0.7067987322807312
+                        }
+                    }
+                },
+                "test_subject_3": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20556742674921355,
+                            "synthetic": 0.21700574457645416,
+                            "ratio": 1.055642657049918
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.2048565950370375,
+                                "synthetic": 0.2254810631275177,
+                                "ratio": 1.100677589055658
+                            },
+                            "1": {
+                                "original": 0.20627825842355313,
+                                "synthetic": 0.20853044092655182,
+                                "ratio": 1.0109181768365247
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 1.9040670689818258,
+                            "median_ratio": 1.398497234027092
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.8826474950740943,
+                            "std": 0.3215855860489494
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.6174631118774414,
+                            "std": 0.767587423324585
+                        }
+                    }
+                },
+                "test_subject_4": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.206122796366222,
+                            "synthetic": 0.2121392786502838,
+                            "ratio": 1.0291888252543024
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20622212709702928,
+                                "synthetic": 0.21561548113822937,
+                                "ratio": 1.0455496903917612
+                            },
+                            "1": {
+                                "original": 0.20602346560345236,
+                                "synthetic": 0.20866309106349945,
+                                "ratio": 1.0128122563724258
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 1.8323138090867765,
+                            "median_ratio": 1.4024734734408126
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.895149861039195,
+                            "std": 0.3120210080155778
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.6322462558746338,
+                            "std": 0.6933115124702454
+                        }
+                    }
+                },
+                "test_subject_5": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20691240669677854,
+                            "synthetic": 0.21243423223495483,
+                            "ratio": 1.0266867783635047
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20666864567631704,
+                                "synthetic": 0.2150058001279831,
+                                "ratio": 1.040340683630954
+                            },
+                            "1": {
+                                "original": 0.20715616768329714,
+                                "synthetic": 0.2098626345396042,
+                                "ratio": 1.0130648625458487
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 1.6108408780996024,
+                            "median_ratio": 1.4147112743633223
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.909441057739842,
+                            "std": 0.3051246781707525
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.619155764579773,
+                            "std": 0.7325380444526672
+                        }
+                    }
+                },
+                "test_subject_6": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20809421521863464,
+                            "synthetic": 0.21364952623844147,
+                            "ratio": 1.0266961338351963
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.2077506405885014,
+                                "synthetic": 0.21701520681381226,
+                                "ratio": 1.0445946457689221
+                            },
+                            "1": {
+                                "original": 0.20843778980888616,
+                                "synthetic": 0.21028384566307068,
+                                "ratio": 1.0088566274660518
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 1.5441420439082423,
+                            "median_ratio": 1.3894862502549676
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.8719594031877762,
+                            "std": 0.2968429260059097
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.5965876579284668,
+                            "std": 0.6631420254707336
+                        }
+                    }
+                },
+                "test_subject_7": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20641643735440893,
+                            "synthetic": 0.21573206782341003,
+                            "ratio": 1.0451302744509952
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20542522867029397,
+                                "synthetic": 0.22049741446971893,
+                                "ratio": 1.0733706657988717
+                            },
+                            "1": {
+                                "original": 0.20740764599721712,
+                                "synthetic": 0.21096673607826233,
+                                "ratio": 1.0171598788652805
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 1.8091111250837633,
+                            "median_ratio": 1.5123657009989597
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.9548063030259908,
+                            "std": 0.33154760654608906
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.604481816291809,
+                            "std": 0.7089727520942688
+                        }
+                    }
+                },
+                "test_subject_8": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20845096519781145,
+                            "synthetic": 0.22227442264556885,
+                            "ratio": 1.066315152029349
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.2076599697252779,
+                                "synthetic": 0.229637011885643,
+                                "ratio": 1.1058318663411126
+                            },
+                            "1": {
+                                "original": 0.2092419606218381,
+                                "synthetic": 0.2149118334054947,
+                                "ratio": 1.0270972073039581
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.447442171038256,
+                            "median_ratio": 1.62078342948309
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.9814911980311078,
+                            "std": 0.35507793025363543
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.6679898500442505,
+                            "std": 0.8379934430122375
+                        }
+                    }
+                },
+                "test_subject_9": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20463216321846606,
+                            "synthetic": 0.21451504528522491,
+                            "ratio": 1.0482958392821555
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20376476416649758,
+                                "synthetic": 0.21872568130493164,
+                                "ratio": 1.0734224938233647
+                            },
+                            "1": {
+                                "original": 0.2054995622139995,
+                                "synthetic": 0.21030445396900177,
+                                "ratio": 1.0233815182048838
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.2655201497552504,
+                            "median_ratio": 1.5488215979652376
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.9705052274174615,
+                            "std": 0.3701448681325997
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.7184109687805176,
+                            "std": 0.8922450542449951
+                        }
+                    }
+                },
+                "test_subject_10": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.21082180030652853,
+                            "synthetic": 0.2183978110551834,
+                            "ratio": 1.0359356135733573
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.21064287389288805,
+                                "synthetic": 0.21995101869106293,
+                                "ratio": 1.0441892223845564
+                            },
+                            "1": {
+                                "original": 0.21100072668654316,
+                                "synthetic": 0.2168446034193039,
+                                "ratio": 1.027696002874162
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 1.9593402917036213,
+                            "median_ratio": 1.4681782355919357
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.9515040835269297,
+                            "std": 0.35743046882100005
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.7276198863983154,
+                            "std": 0.8416112661361694
+                        }
+                    }
+                },
+                "test_subject_11": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20826400988742258,
+                            "synthetic": 0.2213808000087738,
+                            "ratio": 1.062981549853196
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20729046642624582,
+                                "synthetic": 0.22420422732830048,
+                                "ratio": 1.081594494882728
+                            },
+                            "1": {
+                                "original": 0.20923755329980834,
+                                "synthetic": 0.21855734288692474,
+                                "ratio": 1.0445416677844748
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 1.8918530982439858,
+                            "median_ratio": 1.5295492086683578
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.9213748231211125,
+                            "std": 0.3111315191489951
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.7168629169464111,
+                            "std": 0.8328747153282166
+                        }
+                    }
+                },
+                "test_subject_12": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.2099249473677864,
+                            "synthetic": 0.22380876541137695,
+                            "ratio": 1.0661370562083134
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20912012633795332,
+                                "synthetic": 0.21777194738388062,
+                                "ratio": 1.0413724933961894
+                            },
+                            "1": {
+                                "original": 0.21072976835595097,
+                                "synthetic": 0.2298455685377121,
+                                "ratio": 1.0907123864411599
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.850301601785115,
+                            "median_ratio": 1.5222061497157666
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.9550102539614707,
+                            "std": 0.5191402118332541
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.5861647129058838,
+                            "std": 0.6726065278053284
+                        }
+                    }
+                }
+            },
+            "scrambled_label_test": {
+                "test_subject_1": {
+                    "real_scrambled": {
+                        "mdm": 0.5225,
+                        "knn": 0.57,
+                        "svc": 0.3725
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.825,
+                        "knn": 0.51,
+                        "svc": 0.5725
+                    }
+                },
+                "test_subject_2": {
+                    "real_scrambled": {
+                        "mdm": 0.3975,
+                        "knn": 0.5,
+                        "svc": 0.39749999999999996
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.845,
+                        "knn": 0.5325,
+                        "svc": 0.515
+                    }
+                },
+                "test_subject_3": {
+                    "real_scrambled": {
+                        "mdm": 0.4325,
+                        "knn": 0.5275000000000001,
+                        "svc": 0.48
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.645,
+                        "knn": 0.505,
+                        "svc": 0.49750000000000005
+                    }
+                },
+                "test_subject_4": {
+                    "real_scrambled": {
+                        "mdm": 0.575,
+                        "knn": 0.505,
+                        "svc": 0.58
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.675,
+                        "knn": 0.49250000000000005,
+                        "svc": 0.5425
+                    }
+                },
+                "test_subject_5": {
+                    "real_scrambled": {
+                        "mdm": 0.39,
+                        "knn": 0.5349999999999999,
+                        "svc": 0.565
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.6775,
+                        "knn": 0.5,
+                        "svc": 0.495
+                    }
+                },
+                "test_subject_6": {
+                    "real_scrambled": {
+                        "mdm": 0.475,
+                        "knn": 0.495,
+                        "svc": 0.575
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.5425,
+                        "knn": 0.495,
+                        "svc": 0.4575
+                    }
+                },
+                "test_subject_7": {
+                    "real_scrambled": {
+                        "mdm": 0.33999999999999997,
+                        "knn": 0.45999999999999996,
+                        "svc": 0.3825
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.585,
+                        "knn": 0.435,
+                        "svc": 0.5175
+                    }
+                },
+                "test_subject_8": {
+                    "real_scrambled": {
+                        "mdm": 0.505,
+                        "knn": 0.53,
+                        "svc": 0.49166666666666664
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.5116666666666667,
+                        "knn": 0.4783333333333334,
+                        "svc": 0.4783333333333333
+                    }
+                },
+                "test_subject_9": {
+                    "real_scrambled": {
+                        "mdm": 0.5566666666666666,
+                        "knn": 0.48833333333333334,
+                        "svc": 0.5516666666666667
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.5583333333333333,
+                        "knn": 0.5016666666666667,
+                        "svc": 0.5133333333333333
+                    }
+                },
+                "test_subject_10": {
+                    "real_scrambled": {
+                        "mdm": 0.5316666666666666,
+                        "knn": 0.4833333333333334,
+                        "svc": 0.46499999999999997
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.49,
+                        "knn": 0.495,
+                        "svc": 0.5116666666666667
+                    }
+                },
+                "test_subject_11": {
+                    "real_scrambled": {
+                        "mdm": 0.47333333333333333,
+                        "knn": 0.5283333333333333,
+                        "svc": 0.47
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.5366666666666666,
+                        "knn": 0.48833333333333334,
+                        "svc": 0.49666666666666665
+                    }
+                },
+                "test_subject_12": {
+                    "real_scrambled": {
+                        "mdm": 0.525,
+                        "knn": 0.48,
+                        "svc": 0.5475
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.5075000000000001,
+                        "knn": 0.435,
+                        "svc": 0.505
+                    }
+                }
+            },
+            "average_metrics": {
+                "aug": {
+                    "mdm": 0.7174305555555555,
+                    "knn": 0.6691666666666666,
+                    "svc": 0.7266666666666666
+                },
+                "synthetic": {
+                    "mdm": 0.7166666666666667,
+                    "knn": 0.6657638888888889,
+                    "svc": 0.7267361111111111
+                }
+            },
+            "std_metrics": {
+                "aug": {
+                    "mdm": 0.15200947915029248,
+                    "knn": 0.14035338996288643,
+                    "svc": 0.15507539982095683
+                },
+                "synthetic": {
+                    "mdm": 0.1522713829781357,
+                    "knn": 0.14359732566008462,
+                    "svc": 0.15347798820239442
+                }
+            }
+        },
+        "posterior": {
+            "fold_scores": {
+                "aug": {
+                    "mdm": [
+                        0.95,
+                        0.94,
+                        0.845,
+                        0.8825,
+                        0.8,
+                        0.635,
+                        0.6699999999999999,
+                        0.535,
+                        0.6766666666666667,
+                        0.63,
+                        0.5166666666666666,
+                        0.5325
+                    ],
+                    "knn": [
+                        0.93,
+                        0.935,
+                        0.815,
+                        0.865,
+                        0.73,
+                        0.595,
+                        0.6399999999999999,
+                        0.5349999999999999,
+                        0.63,
+                        0.6166666666666667,
+                        0.5033333333333334,
+                        0.5425
+                    ],
+                    "svc": [
+                        0.9624999999999999,
+                        0.9575,
+                        0.71,
+                        0.8275,
+                        0.735,
+                        0.595,
+                        0.6425000000000001,
+                        0.61,
+                        0.675,
+                        0.6333333333333333,
+                        0.485,
+                        0.545
+                    ]
+                },
+                "synthetic": {
+                    "mdm": [
+                        0.9525,
+                        0.94,
+                        0.8425,
+                        0.8799999999999999,
+                        0.8075,
+                        0.6225,
+                        0.675,
+                        0.535,
+                        0.6766666666666667,
+                        0.6283333333333333,
+                        0.52,
+                        0.5325
+                    ],
+                    "knn": [
+                        0.94,
+                        0.9475,
+                        0.8175,
+                        0.87,
+                        0.7325,
+                        0.6174999999999999,
+                        0.6399999999999999,
+                        0.52,
+                        0.65,
+                        0.635,
+                        0.5133333333333333,
+                        0.5325
+                    ],
+                    "svc": [
+                        0.92,
+                        0.9325,
+                        0.6725,
+                        0.7625,
+                        0.735,
+                        0.5625,
+                        0.565,
+                        0.6016666666666667,
+                        0.665,
+                        0.6133333333333333,
+                        0.5016666666666667,
+                        0.615
+                    ]
+                }
+            },
+            "quality_and_integrity_analysis": {
+                "test_subject_1": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20709773992658553,
+                            "synthetic": 0.24066394567489624,
+                            "ratio": 1.1620790538815617
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20646539888915508,
+                                "synthetic": 0.23998743295669556,
+                                "ratio": 1.1623615106836251
+                            },
+                            "1": {
+                                "original": 0.20773008094218726,
+                                "synthetic": 0.24134045839309692,
+                                "ratio": 1.161798316827613
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 3.0822629470275196,
+                            "median_ratio": 2.7475924656710538
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.8543052932819277,
+                            "std": 0.3049631029794483
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.7587571144104004,
+                            "std": 0.6316085457801819
+                        }
+                    }
+                },
+                "test_subject_2": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20516662121390575,
+                            "synthetic": 0.23906269669532776,
+                            "ratio": 1.1652124272499575
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.205124266743556,
+                                "synthetic": 0.23948673903942108,
+                                "ratio": 1.16752026876871
+                            },
+                            "1": {
+                                "original": 0.2052089756627916,
+                                "synthetic": 0.23863865435123444,
+                                "ratio": 1.1629055385149232
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 3.096712475052888,
+                            "median_ratio": 2.7743467871343053
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.8683964169278489,
+                            "std": 0.30676869674969426
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.770664095878601,
+                            "std": 0.6635280847549438
+                        }
+                    }
+                },
+                "test_subject_3": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20556742674921355,
+                            "synthetic": 0.24081705510616302,
+                            "ratio": 1.1714747755243977
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.2048565950370375,
+                                "synthetic": 0.23973441123962402,
+                                "ratio": 1.1702547882155354
+                            },
+                            "1": {
+                                "original": 0.20627825842355313,
+                                "synthetic": 0.24189969897270203,
+                                "ratio": 1.1726863549332818
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 3.1277134759118743,
+                            "median_ratio": 2.863254747205922
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.862530910770895,
+                            "std": 0.30634852355431413
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.7718851566314697,
+                            "std": 0.7028127312660217
+                        }
+                    }
+                },
+                "test_subject_4": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.206122796366222,
+                            "synthetic": 0.23828363418579102,
+                            "ratio": 1.156027564085771
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20622212709702928,
+                                "synthetic": 0.23827189207077026,
+                                "ratio": 1.1554138027034377
+                            },
+                            "1": {
+                                "original": 0.20602346560345236,
+                                "synthetic": 0.23829540610313416,
+                                "ratio": 1.1566420621318827
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.9392315128478526,
+                            "median_ratio": 2.704357216056458
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.8641257390489643,
+                            "std": 0.3026161028278395
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.7264328002929688,
+                            "std": 0.6756340265274048
+                        }
+                    }
+                },
+                "test_subject_5": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20691240669677854,
+                            "synthetic": 0.2391342967748642,
+                            "ratio": 1.1557272016332278
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20666864567631704,
+                                "synthetic": 0.23963896930217743,
+                                "ratio": 1.1595322963382566
+                            },
+                            "1": {
+                                "original": 0.20715616768329714,
+                                "synthetic": 0.23862963914871216,
+                                "ratio": 1.1519311339719898
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.854614401249909,
+                            "median_ratio": 2.57181802823296
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.8950746923845438,
+                            "std": 0.2904323462597378
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.7186516523361206,
+                            "std": 0.619513988494873
+                        }
+                    }
+                },
+                "test_subject_6": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20809421521863464,
+                            "synthetic": 0.237429678440094,
+                            "ratio": 1.1409720264959695
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.2077506405885014,
+                                "synthetic": 0.23666438460350037,
+                                "ratio": 1.1391752339876986
+                            },
+                            "1": {
+                                "original": 0.20843778980888616,
+                                "synthetic": 0.23819498717784882,
+                                "ratio": 1.1427629672922872
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.698810259436032,
+                            "median_ratio": 2.48973847658289
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.8524636583153553,
+                            "std": 0.2944932364795004
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.6792062520980835,
+                            "std": 0.5705074667930603
+                        }
+                    }
+                },
+                "test_subject_7": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20641643735440893,
+                            "synthetic": 0.23904898762702942,
+                            "ratio": 1.1580908511495704
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20542522867029397,
+                                "synthetic": 0.23779915273189545,
+                                "ratio": 1.1575946843099851
+                            },
+                            "1": {
+                                "original": 0.20740764599721712,
+                                "synthetic": 0.2402988225221634,
+                                "ratio": 1.1585822758211508
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.824520615138404,
+                            "median_ratio": 2.511959266719252
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.919641432369382,
+                            "std": 0.32950315145844083
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.7564446926116943,
+                            "std": 0.6201236844062805
+                        }
+                    }
+                },
+                "test_subject_8": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20845096519781145,
+                            "synthetic": 0.23476441204547882,
+                            "ratio": 1.1262332694055746
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.2076599697252779,
+                                "synthetic": 0.23488177359104156,
+                                "ratio": 1.1310883551691573
+                            },
+                            "1": {
+                                "original": 0.2092419606218381,
+                                "synthetic": 0.2346470206975937,
+                                "ratio": 1.121414748744732
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.402615036569616,
+                            "median_ratio": 2.3205652190141297
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.9531553814642892,
+                            "std": 0.33688193075420736
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.926088809967041,
+                            "std": 1.0838204622268677
+                        }
+                    }
+                },
+                "test_subject_9": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20463216321846606,
+                            "synthetic": 0.23505455255508423,
+                            "ratio": 1.14866865920847
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20376476416649758,
+                                "synthetic": 0.23326142132282257,
+                                "ratio": 1.1447583799730117
+                            },
+                            "1": {
+                                "original": 0.2054995622139995,
+                                "synthetic": 0.23684769868850708,
+                                "ratio": 1.1525460012506634
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.9729104008094125,
+                            "median_ratio": 2.7126812112001675
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.9364226325032097,
+                            "std": 0.3397131368709509
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.8364390134811401,
+                            "std": 1.1431328058242798
+                        }
+                    }
+                },
+                "test_subject_10": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.21082180030652853,
+                            "synthetic": 0.2409074604511261,
+                            "ratio": 1.1427065896451598
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.21064287389288805,
+                                "synthetic": 0.2415475696325302,
+                                "ratio": 1.1467160752628034
+                            },
+                            "1": {
+                                "original": 0.21100072668654316,
+                                "synthetic": 0.24026735126972198,
+                                "ratio": 1.1387039042128821
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.8751427714549163,
+                            "median_ratio": 2.6765052625104704
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.8789905701809961,
+                            "std": 0.29821855085690924
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.8738991022109985,
+                            "std": 1.0861988067626953
+                        }
+                    }
+                },
+                "test_subject_11": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.20826400988742258,
+                            "synthetic": 0.23899610340595245,
+                            "ratio": 1.1475631509022715
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20729046642624582,
+                                "synthetic": 0.2373482882976532,
+                                "ratio": 1.1450033973564433
+                            },
+                            "1": {
+                                "original": 0.20923755329980834,
+                                "synthetic": 0.2406439334154129,
+                                "ratio": 1.1500991558174243
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.710299505034948,
+                            "median_ratio": 2.432454919618507
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.8723507919448392,
+                            "std": 0.2961168768998321
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.7285194396972656,
+                            "std": 0.6903830170631409
+                        }
+                    }
+                },
+                "test_subject_12": {
+                    "spd_properties": {
+                        "not_symmetric": 0,
+                        "not_positive_definite": 0
+                    },
+                    "statistical_variance": {
+                        "global": {
+                            "original": 0.2099249473677864,
+                            "synthetic": 0.24080394208431244,
+                            "ratio": 1.1470954029223899
+                        },
+                        "per_class": {
+                            "0": {
+                                "original": 0.20912012633795332,
+                                "synthetic": 0.23845602571964264,
+                                "ratio": 1.1402825251467206
+                            },
+                            "1": {
+                                "original": 0.21072976835595097,
+                                "synthetic": 0.24315191805362701,
+                                "ratio": 1.1538565241665841
+                            }
+                        },
+                        "element_wise": {
+                            "mean_ratio": 2.77909835405546,
+                            "median_ratio": 2.5147789485657115
+                        }
+                    },
+                    "geometric_diversity": {
+                        "original_intra_distance": {
+                            "mean": 1.9394936075812956,
+                            "std": 0.31369539551368797
+                        },
+                        "synthetic_intra_distance": {
+                            "mean": 1.7099878787994385,
+                            "std": 0.6619114279747009
+                        }
+                    }
+                }
+            },
+            "scrambled_label_test": {
+                "test_subject_1": {
+                    "real_scrambled": {
+                        "mdm": 0.8574999999999999,
+                        "knn": 0.535,
+                        "svc": 0.665
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.3675,
+                        "knn": 0.4375,
+                        "svc": 0.1125
+                    }
+                },
+                "test_subject_2": {
+                    "real_scrambled": {
+                        "mdm": 0.5,
+                        "knn": 0.4675,
+                        "svc": 0.3975
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.32999999999999996,
+                        "knn": 0.4375,
+                        "svc": 0.375
+                    }
+                },
+                "test_subject_3": {
+                    "real_scrambled": {
+                        "mdm": 0.4275,
+                        "knn": 0.4675,
+                        "svc": 0.595
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.2825,
+                        "knn": 0.48,
+                        "svc": 0.4275
+                    }
+                },
+                "test_subject_4": {
+                    "real_scrambled": {
+                        "mdm": 0.5075,
+                        "knn": 0.40249999999999997,
+                        "svc": 0.55
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.385,
+                        "knn": 0.45499999999999996,
+                        "svc": 0.5125
+                    }
+                },
+                "test_subject_5": {
+                    "real_scrambled": {
+                        "mdm": 0.5175000000000001,
+                        "knn": 0.41500000000000004,
+                        "svc": 0.47250000000000003
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.3725,
+                        "knn": 0.5,
+                        "svc": 0.385
+                    }
+                },
+                "test_subject_6": {
+                    "real_scrambled": {
+                        "mdm": 0.54,
+                        "knn": 0.4575,
+                        "svc": 0.4525
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.45,
+                        "knn": 0.49,
+                        "svc": 0.475
+                    }
+                },
+                "test_subject_7": {
+                    "real_scrambled": {
+                        "mdm": 0.535,
+                        "knn": 0.4975,
+                        "svc": 0.635
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.605,
+                        "knn": 0.49250000000000005,
+                        "svc": 0.5825
+                    }
+                },
+                "test_subject_8": {
+                    "real_scrambled": {
+                        "mdm": 0.5033333333333334,
+                        "knn": 0.56,
+                        "svc": 0.505
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.5416666666666667,
+                        "knn": 0.5116666666666667,
+                        "svc": 0.5349999999999999
+                    }
+                },
+                "test_subject_9": {
+                    "real_scrambled": {
+                        "mdm": 0.5116666666666667,
+                        "knn": 0.5116666666666667,
+                        "svc": 0.4866666666666667
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.6366666666666667,
+                        "knn": 0.48,
+                        "svc": 0.5666666666666667
+                    }
+                },
+                "test_subject_10": {
+                    "real_scrambled": {
+                        "mdm": 0.5333333333333333,
+                        "knn": 0.485,
+                        "svc": 0.5133333333333333
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.5266666666666666,
+                        "knn": 0.4883333333333333,
+                        "svc": 0.5116666666666666
+                    }
+                },
+                "test_subject_11": {
+                    "real_scrambled": {
+                        "mdm": 0.5366666666666666,
+                        "knn": 0.4983333333333333,
+                        "svc": 0.4583333333333333
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.5466666666666666,
+                        "knn": 0.4716666666666667,
+                        "svc": 0.55
+                    }
+                },
+                "test_subject_12": {
+                    "real_scrambled": {
+                        "mdm": 0.575,
+                        "knn": 0.5075000000000001,
+                        "svc": 0.5475
+                    },
+                    "synthetic_scrambled": {
+                        "mdm": 0.505,
+                        "knn": 0.45999999999999996,
+                        "svc": 0.5475
+                    }
+                }
+            },
+            "average_metrics": {
+                "aug": {
+                    "mdm": 0.717777777777778,
+                    "knn": 0.6947916666666667,
+                    "svc": 0.6981944444444445
+                },
+                "synthetic": {
+                    "mdm": 0.7177083333333334,
+                    "knn": 0.7013194444444445,
+                    "svc": 0.6788888888888889
+                }
+            },
+            "std_metrics": {
+                "aug": {
+                    "mdm": 0.152779924227346,
+                    "knn": 0.1489764946193663,
+                    "svc": 0.14448336815301444
+                },
+                "synthetic": {
+                    "mdm": 0.1532559908351117,
+                    "knn": 0.1513907205546685,
+                    "svc": 0.13073303539354494
+                }
+            }
+        }
+    },
+    "subject_performance": {
+        "baseline": {
+            "1": {
+                "mdm": 0.9475,
+                "knn": 0.91,
+                "svc": 0.985
+            },
+            "2": {
+                "mdm": 0.9425,
+                "knn": 0.885,
+                "svc": 0.9450000000000001
+            },
+            "3": {
+                "mdm": 0.8300000000000001,
+                "knn": 0.815,
+                "svc": 0.835
+            },
+            "4": {
+                "mdm": 0.895,
+                "knn": 0.785,
+                "svc": 0.8575
+            },
+            "5": {
+                "mdm": 0.775,
+                "knn": 0.6625,
+                "svc": 0.7949999999999999
+            },
+            "6": {
+                "mdm": 0.6425000000000001,
+                "knn": 0.6074999999999999,
+                "svc": 0.675
+            },
+            "7": {
+                "mdm": 0.68,
+                "knn": 0.5900000000000001,
+                "svc": 0.6625
+            },
+            "8": {
+                "mdm": 0.5316666666666667,
+                "knn": 0.5166666666666666,
+                "svc": 0.595
+            },
+            "9": {
+                "mdm": 0.6716666666666666,
+                "knn": 0.6233333333333333,
+                "svc": 0.6766666666666667
+            },
+            "10": {
+                "mdm": 0.6316666666666666,
+                "knn": 0.6,
+                "svc": 0.6266666666666667
+            },
+            "11": {
+                "mdm": 0.5066666666666666,
+                "knn": 0.5,
+                "svc": 0.5083333333333333
+            },
+            "12": {
+                "mdm": 0.5375000000000001,
+                "knn": 0.5225,
+                "svc": 0.54
+            }
+        },
+        "prior": {
+            "1": {
+                "mdm": 0.9475,
+                "knn": 0.8775,
+                "svc": 0.9824999999999999
+            },
+            "2": {
+                "mdm": 0.9425,
+                "knn": 0.9275,
+                "svc": 0.95
+            },
+            "3": {
+                "mdm": 0.8375,
+                "knn": 0.78,
+                "svc": 0.8525
+            },
+            "4": {
+                "mdm": 0.89,
+                "knn": 0.7775,
+                "svc": 0.855
+            },
+            "5": {
+                "mdm": 0.78,
+                "knn": 0.725,
+                "svc": 0.8200000000000001
+            },
+            "6": {
+                "mdm": 0.645,
+                "knn": 0.56,
+                "svc": 0.675
+            },
+            "7": {
+                "mdm": 0.6825000000000001,
+                "knn": 0.635,
+                "svc": 0.6475
+            },
+            "8": {
+                "mdm": 0.535,
+                "knn": 0.535,
+                "svc": 0.5866666666666667
+            },
+            "9": {
+                "mdm": 0.675,
+                "knn": 0.6166666666666667,
+                "svc": 0.6933333333333334
+            },
+            "10": {
+                "mdm": 0.6283333333333334,
+                "knn": 0.6083333333333334,
+                "svc": 0.635
+            },
+            "11": {
+                "mdm": 0.5083333333333333,
+                "knn": 0.49,
+                "svc": 0.485
+            },
+            "12": {
+                "mdm": 0.5375000000000001,
+                "knn": 0.49750000000000005,
+                "svc": 0.5375000000000001
+            }
+        },
+        "posterior": {
+            "1": {
+                "mdm": 0.95,
+                "knn": 0.93,
+                "svc": 0.9624999999999999
+            },
+            "2": {
+                "mdm": 0.94,
+                "knn": 0.935,
+                "svc": 0.9575
+            },
+            "3": {
+                "mdm": 0.845,
+                "knn": 0.815,
+                "svc": 0.71
+            },
+            "4": {
+                "mdm": 0.8825,
+                "knn": 0.865,
+                "svc": 0.8275
+            },
+            "5": {
+                "mdm": 0.8,
+                "knn": 0.73,
+                "svc": 0.735
+            },
+            "6": {
+                "mdm": 0.635,
+                "knn": 0.595,
+                "svc": 0.595
+            },
+            "7": {
+                "mdm": 0.6699999999999999,
+                "knn": 0.6399999999999999,
+                "svc": 0.6425000000000001
+            },
+            "8": {
+                "mdm": 0.535,
+                "knn": 0.5349999999999999,
+                "svc": 0.61
+            },
+            "9": {
+                "mdm": 0.6766666666666667,
+                "knn": 0.63,
+                "svc": 0.675
+            },
+            "10": {
+                "mdm": 0.63,
+                "knn": 0.6166666666666667,
+                "svc": 0.6333333333333333
+            },
+            "11": {
+                "mdm": 0.5166666666666666,
+                "knn": 0.5033333333333334,
+                "svc": 0.485
+            },
+            "12": {
+                "mdm": 0.5325,
+                "knn": 0.5425,
+                "svc": 0.545
+            }
+        }
+    }
+}

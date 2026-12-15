@@ -8,7 +8,7 @@ data:
   n_classes: 2
   n_splits: 5
   paradigm: MI
-  seed: 11
+  seed: 22
   subjects:
   - 12
   - 13
@@ -23,9 +23,9 @@ data:
   - 50
   - 54
   test_size: 0.2
-  tmax: 8
-  tmin: 4
-description: Configuration for MI-BCI data augmentation using Riemannian VAE
+  tmax: 4
+  tmin: 0
+description: Configuration for MI-BCI data augmentation using SGAN
 device: cuda
 evaluation:
   classifiers:
@@ -47,15 +47,15 @@ generator:
 model:
   class_specific: true
   latent_dim: 64
-  model_type: rvae
-  n_channels: 62
-  seed: 11
-name: rvae_cross_all_subject_FINAL
+  model_type: sgan
+  n_channels: 13
+  seed: 22
+name: sgan_lee_22_virtualsubj
 paths:
-  _experiment_dir: ./results/rvae_cross_all_subject_FINAL
-  _models_dir: ./results/rvae_cross_all_subject_FINAL/models
-  _results_dir: ./results/rvae_cross_all_subject_FINAL/results_data
-  _visualizations_dir: ./results/rvae_cross_all_subject_FINAL/visualizations
+  _experiment_dir: ./results/sgan_lee_22_virtualsubj
+  _models_dir: ./results/sgan_lee_22_virtualsubj/models
+  _results_dir: ./results/sgan_lee_22_virtualsubj/results_data
+  _visualizations_dir: ./results/sgan_lee_22_virtualsubj/visualizations
   data_dir: ./data
   results_base_dir: ./results
 training:

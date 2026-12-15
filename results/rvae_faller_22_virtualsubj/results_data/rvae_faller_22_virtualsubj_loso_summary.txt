@@ -1,0 +1,61 @@
+Evaluation Summary for rvae_faller_22_virtualsubj_loso
+============================================================
+Experiment Type: loso
+Number of Subjects (Folds): 12
+
+--- Average Performance (Balanced Accuracy) ---
+         Generator         Classifier           Baseline          Augmented Improvement (augmented)  p-value (vs. Aug)     Synthetic-Only Improvement (synthetic)  p-value (vs. Synth)
+             prior                MDM    0.7160 ± 0.1524    0.7165 ± 0.1520                 +0.0005             0.4414             0.7160                  +0.0001              0.8594
+             prior                KNN    0.6681 ± 0.1383    0.6612 ± 0.1440                 -0.0069             0.6362             0.6598                  -0.0083              0.6357
+             prior                SVC    0.7251 ± 0.1492    0.7263 ± 0.1506                 +0.0012             0.8789             0.7235                  -0.0016              0.4316
+         posterior                MDM    0.7160 ± 0.1524    0.7112 ± 0.1540                 -0.0048             0.0615             0.7111                  -0.0049              0.0728
+         posterior                KNN    0.6681 ± 0.1383    0.6979 ± 0.1449                 +0.0298             0.0117             0.7080                  +0.0399              0.0010
+         posterior                SVC    0.7251 ± 0.1492    0.6868 ± 0.1460                 -0.0383             0.0039             0.6790                  -0.0462              0.0068
+
+--- Data Quality & Integrity Analysis ---
+
+Generator: PRIOR
+  - Fold test_subject_1: Var Ratio=1.0121, Geo. Dist (O/S)=1.9485/1.4922
+  - Fold test_subject_2: Var Ratio=1.0219, Geo. Dist (O/S)=1.9408/1.5313
+  - Fold test_subject_3: Var Ratio=1.0228, Geo. Dist (O/S)=1.9355/1.5562
+  - Fold test_subject_4: Var Ratio=1.0786, Geo. Dist (O/S)=1.9293/1.5532
+  - Fold test_subject_5: Var Ratio=1.0302, Geo. Dist (O/S)=1.9458/1.5696
+  - Fold test_subject_6: Var Ratio=1.0194, Geo. Dist (O/S)=1.8866/1.4740
+  - Fold test_subject_7: Var Ratio=1.0296, Geo. Dist (O/S)=1.9484/1.5117
+  - Fold test_subject_8: Var Ratio=1.0209, Geo. Dist (O/S)=1.8774/1.5246
+  - Fold test_subject_9: Var Ratio=1.0309, Geo. Dist (O/S)=1.8859/1.4764
+  - Fold test_subject_10: Var Ratio=1.0575, Geo. Dist (O/S)=1.8477/1.4372
+  - Fold test_subject_11: Var Ratio=1.0575, Geo. Dist (O/S)=1.8178/1.4958
+  - Fold test_subject_12: Var Ratio=1.0187, Geo. Dist (O/S)=1.8627/1.4913
+  ------------------------------
+  - AVERAGE: Var Ratio=1.0333, Geo. Dist (O/S)=1.9022/1.5094
+
+Generator: POSTERIOR
+  - Fold test_subject_1: Var Ratio=1.0785, Geo. Dist (O/S)=2.0718/1.9124
+  - Fold test_subject_2: Var Ratio=1.0709, Geo. Dist (O/S)=2.0802/1.9334
+  - Fold test_subject_3: Var Ratio=1.1178, Geo. Dist (O/S)=2.0236/1.9175
+  - Fold test_subject_4: Var Ratio=1.0722, Geo. Dist (O/S)=2.0283/1.9290
+  - Fold test_subject_5: Var Ratio=1.0720, Geo. Dist (O/S)=2.0426/1.9372
+  - Fold test_subject_6: Var Ratio=1.0765, Geo. Dist (O/S)=1.8911/1.6561
+  - Fold test_subject_7: Var Ratio=1.0744, Geo. Dist (O/S)=1.9675/1.8589
+  - Fold test_subject_8: Var Ratio=1.0618, Geo. Dist (O/S)=1.8678/1.9268
+  - Fold test_subject_9: Var Ratio=1.0914, Geo. Dist (O/S)=1.8618/2.0992
+  - Fold test_subject_10: Var Ratio=1.0932, Geo. Dist (O/S)=1.8179/2.0687
+  - Fold test_subject_11: Var Ratio=1.1799, Geo. Dist (O/S)=1.8259/2.0043
+  - Fold test_subject_12: Var Ratio=1.0839, Geo. Dist (O/S)=2.0173/1.8812
+  ------------------------------
+  - AVERAGE: Var Ratio=1.0894, Geo. Dist (O/S)=1.9580/1.9270
+
+--- Diagnostic: Scrambled Label Test ---
+
+Generator: PRIOR
+  - Average Scrambled Accuracy:
+    - MDM  (Real / Synthetic): 0.4236 / 0.4533
+    - KNN  (Real / Synthetic): 0.5044 / 0.5111
+    - SVC  (Real / Synthetic): 0.4731 / 0.4783
+
+Generator: POSTERIOR
+  - Average Scrambled Accuracy:
+    - MDM  (Real / Synthetic): 0.4751 / 0.5518
+    - KNN  (Real / Synthetic): 0.5058 / 0.5238
+    - SVC  (Real / Synthetic): 0.4910 / 0.5496
