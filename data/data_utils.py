@@ -129,7 +129,9 @@ def load_mi_dataset_covariances(dataset_name, subjects=None, n_classes=2, fmin=8
         tmin=tmin,
         tmax=tmax,
         events=dataset.event_id,
-        resample=None
+        resample=None,
+        # Lee has no FCz, we use Fz instead
+        channels=["FC3", "Fz", "FC4", "C5", "C3", "C1", "Cz", "C2", "C4", "C6", "CP3", "CPz", "CP4"] if dataset_name == "Lee2019_MI" else None
     )
     print(f"Paradigm: Freq={fmin}-{fmax}Hz, Time={tmin}-{tmax}s, Classes={n_classes}")
     print(f"Dataset event_id: {dataset.event_id}")
